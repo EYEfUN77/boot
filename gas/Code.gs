@@ -147,7 +147,7 @@ function info_() {
 }
 function submit_(q) {
   if (q.hp) return { no: '-', code: '-' };
-  if (!isOpen_()) { let ok = 0; try { ok = auth_(q.key).roles.indexOf('admin') >= 0; } catch (x) {} if (!ok) fail_('지금은 시험 운영 중이라 문제를 접수하지 않습니다.'); }
+  if (!isOpen_()) { let ok = 0; try { ok = auth_(q.key).roles.indexOf('admin') >= 0; } catch (x) {} if (!ok) fail_('아직 접수를 시작하지 않아 문제를 접수하지 않습니다.'); }
   const c = CacheService.getScriptCache(), n = Number(c.get('sub') || 0); if (n >= 60) fail_('접수가 몰려 있습니다. 한 시간 뒤 다시 제출해 주십시오.');
   const a = answers_(q.d), code = rand_().slice(0, 12).toUpperCase();
   c.put('sub', String(n + 1), 3600);
@@ -335,7 +335,7 @@ function sform_(d, rec) {
 }
 function apply_(q) {
   if (q.hp) return { no: '-', code: '-' };
-  const rec = getRec_(); let ok = 0; if (!isOpen_()) { try { ok = auth_(q.key).roles.indexOf('admin') >= 0; } catch (x) {} if (!ok) fail_('지금은 시험 운영 중이라 학생 신청을 받지 않습니다.'); }
+  const rec = getRec_(); let ok = 0; if (!isOpen_()) { try { ok = auth_(q.key).roles.indexOf('admin') >= 0; } catch (x) {} if (!ok) fail_('아직 접수를 시작하지 않아 학생 신청을 받지 않습니다.'); }
   if (exOnly_(rec) || !recOpen_(rec)) fail_('지금은 학생 모집 기간이 아닙니다.');
   const c = CacheService.getScriptCache(), n = Number(c.get('sap') || 0); if (n >= 200) fail_('신청이 몰려 있습니다. 한 시간 뒤 다시 제출해 주십시오.');
   const a = sform_(q.d, rec), all = rows_(TB.T);
@@ -607,7 +607,7 @@ function fileOk_(q, me) {
 const MF = { name: ['s', 40, 1], org: ['s', 80, 1], pos: ['s', 60, 1], tel: ['s', 40, 1], mail: ['s', 80, 1], area: ['s', 20, 1], field: ['s', 200, 1], edu: ['s', 200, 1], lic: ['s', 500, 0], career: ['s', 3000, 1], work: ['s', 2000, 0], ment: ['s', 1000, 0], how: ['m', 30, 1], time: ['m', 30, 1], why: ['s', 1000, 1], wish: ['m', 20, 0], pi: ['s', 10, 1] };
 function mapply_(q) {
   if (q.hp) return { no: '-', code: '-' };
-  if (!isOpen_()) { let ok = 0; try { ok = auth_(q.key).roles.indexOf('admin') >= 0; } catch (x) {} if (!ok) fail_('지금은 시험 운영 중이라 멘토 신청을 받지 않습니다.'); }
+  if (!isOpen_()) { let ok = 0; try { ok = auth_(q.key).roles.indexOf('admin') >= 0; } catch (x) {} if (!ok) fail_('아직 접수를 시작하지 않아 멘토 신청을 받지 않습니다.'); }
   const a = pick_(MF, q.d); if (a.pi !== '예') fail_('개인정보 수집·이용 동의를 확인해 주십시오.'); if (AREAS.slice(0, 4).indexOf(a.area) < 0) fail_('영역을 골라 주십시오.'); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.mail)) fail_('전자우편 주소를 확인해 주십시오.');
   const pubs = rows_(TB.P).filter(r => r.d.show && !(isOpen_() && r.d.vt)).map(r => r.id); a.wish = a.wish.filter(n => pubs.indexOf(n) >= 0).slice(0, 3);
   const all = rows_(TB.N); if (all.some(r => ['접수', '승인'].indexOf(r.d.st) >= 0 && r.d.a.name === a.name && norm_(r.d.a.org) === norm_(a.org))) fail_('이미 신청하셨습니다. 신청번호로 결과를 확인해 주십시오.');
