@@ -696,14 +696,10 @@ function tel_(v) { const d = String(v || '').replace(/\D/g, ''); return /^02\d{7
 function oath_(q, u) { if (q.yes !== '예') fail_('서약 내용을 확인해 주십시오.'); const f = sigSave_(sigChk_(q.sig), u.id, u.name, CHK); u.oath = { at: now_(), f: f }; putU_(u); log_(u.name, '비밀유지·이해충돌 서약'); return {}; }
 
 /* ---------- 운영 설정 ---------- */
-// 대학정보공시 대계열. 아래 기본값은 사업계획서 초안의 구분이며 관리자가 고칠 수 있음(Q27: 주전공 기준, 1인 1계열)
-const GR = ['의약', '사회', '교육', '자연', '예체능', '인문', '공학', '기타'];
-const GR0 = { '사회복지케어과': '사회', '웰니스문화관광과': '사회', '글로벌케어과': '사회', '유아교육과': '교육', '평생교육상담과': '교육', '산림조경비즈니스과': '자연', '요가과': '예체능', '글로벌뷰티과': '예체능' };
-function getOps_() { const f = find_(TB.C, 'ops'), o = Object.assign({ s1: '2027-03-02', s2: '2027-09-01', pf: 1, att: 70, lim: {} }, f ? f.d : {}), g = {}; DEPTS.forEach(d => g[d] = (o.gr || {})[d] || GR0[d] || '의약'); o.gr = g; return o; }
+function getOps_() { const f = find_(TB.C, 'ops'); return Object.assign({ s1: '2027-03-02', s2: '2027-09-01', pf: 1, att: 70, lim: {} }, f ? f.d : {}); }
 function ops_(q, me) {
   const o = { s1: s_(q.s1, 10), s2: s_(q.s2, 10), pf: q.pf ? 1 : 0, att: Number(q.att), lim: {} }; if (!DATE_RE.test(o.s1) || !DATE_RE.test(o.s2)) fail_('학기 시작일을 입력해 주십시오.'); if (!Number.isInteger(o.att) || o.att < 0 || o.att > 100) fail_('참여율 기준은 0에서 100 사이로 적어 주십시오.');
   EXP.forEach(k => { const v = (q.lim || {})[k]; if (v === '' || v == null) return; const n = Number(v); if (!Number.isInteger(n) || n < 0 || n > CAP) fail_('항목별 한도는 500만 원 이내로 적어 주십시오.'); o.lim[k] = n; });
-  o.gr = {}; DEPTS.forEach(d => { const v = String((q.gr || {})[d] || ''); if (v) { if (GR.indexOf(v) < 0) fail_('계열을 확인해 주십시오.'); o.gr[d] = v; } });
   put_(TB.C, 'ops', '운영 설정', '', o); log_(me.name, '운영 설정 변경'); return {};
 }
 
