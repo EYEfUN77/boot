@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>춘해보건대학교 문제해결형 부트캠프</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@font-face{font-family:'S-Core Dream';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-8Heavy.woff') format('woff');font-weight:800;font-display:swap}
+@font-face{font-family:'GmarketSans';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');font-weight:700;font-display:swap}
+:root{--g:#1f5fd1;--g2:#3b82f6;--b:#1d4f9a;--dk:#0a1f44;--gl:#e8f0fc;--t:#1b1f1d;--m:#5f6875;--line:#e1e6ee;--ok:#0e7a45;--okb:#e7f6ec;--wa:#8a5200;--wab:#fff4d6;--no:#b3261e;--nob:#fde8e8;--w:1240px;--hd:120px;--gm:'GmarketSans',Pretendard,sans-serif;--sc:'S-Core Dream',Pretendard,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-padding-top:140px}body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;color:var(--t);font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;background:#fff;overflow-x:hidden;padding-bottom:var(--db,0)}
+a{color:var(--g)}ul,ol{list-style:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+.in{max-width:var(--w);margin:0 auto;padding:0 20px}:focus-visible{outline:3px solid #8db4f5;outline-offset:2px}
+/* 머리 */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s}header a{text-decoration:none}
+header.on,header.sub,header:hover,header:focus-within{background:#fff;box-shadow:0 1px 0 var(--line)}
+.topbar{height:40px;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px;font-size:15px}.topbar a{color:#fff}.topbar .tc{border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:3px 16px;background:rgba(255,255,255,.08)}.topbar .tc a+a::before{content:"·";margin:0 9px;opacity:.6}.topbar a:hover{text-decoration:underline}
+.share{border:0;border-radius:15px;padding:4px 16px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:700;font-size:14px}
+.hd{display:flex;align-items:center;height:80px;padding:0 40px;gap:20px}
+.logo{color:#fff;line-height:1.1;flex:none;text-decoration:none}.logo b{display:block;font-size:22px;font-weight:800;letter-spacing:-.6px;white-space:nowrap}.logo em{font-style:normal;font-family:var(--sc);font-size:23px;letter-spacing:0;margin:0 .1em 0 .15em}.logo small{display:block;font-size:9.6px;font-weight:600;opacity:.85;margin-top:6px;white-space:nowrap}
+header.on .logo,header.sub .logo,header:hover .logo,header:focus-within .logo{color:var(--b)}header.on .logo em,header.sub .logo em,header:hover .logo em,header:focus-within .logo em{background:linear-gradient(90deg,#1f5fd1 20%,#2f9e5b 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{flex:1}.gnb{display:flex;justify-content:center}.gnb>li>a{position:relative;display:block;line-height:80px;padding:0 26px;font-size:19px;font-weight:600;color:#fff;white-space:nowrap}
+header.on .gnb>li>a,header.sub .gnb>li>a,header:hover .gnb>li>a,header:focus-within .gnb>li>a{color:var(--t)}
+.gnb>li>a::before{content:"";position:absolute;left:50%;top:13px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--g);opacity:0;transition:.2s}.gnb>li.cur>a::before,.gnb>li:hover>a::before{opacity:1}.gnb>li.cur>a,.gnb>li:hover>a{color:var(--g)!important}
+.dep2{display:none;position:absolute;top:120px;left:0;right:0;background:#f6f8fb;border-top:1px solid var(--line);box-shadow:0 14px 24px rgba(16,33,63,.08);padding:44px 0 52px}.gnb>li:hover>.dep2,.gnb>li:focus-within>.dep2{display:block}
+.mg{max-width:1360px;margin:0 auto;padding:0 60px;display:flex;gap:56px}.mg-h{flex:0 0 300px}.mg-h b{display:block;font-size:32px;font-weight:800;letter-spacing:-1px;margin-bottom:10px}.mg-h p{color:#666;font-size:16px}.mg-c{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-content:start}
+.mg-c a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:24px 22px;font-size:18px;font-weight:600;color:#222;transition:.18s}.mg-c a::after{content:"→";color:#b8c2d3}.mg-c a:hover{border-color:var(--g);color:var(--g);transform:translateY(-2px);box-shadow:0 8px 18px rgba(31,95,209,.12)}
+.pill{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:21px;font-size:16px;font-weight:700;color:#fff;white-space:nowrap;background:linear-gradient(135deg,#1fa463,#0e7a45);box-shadow:0 4px 12px rgba(14,122,69,.28)}.pill.bl{background:linear-gradient(135deg,#1f5fd1,#0b3a8f);box-shadow:0 4px 12px rgba(31,95,209,.28)}.pills{display:flex;gap:8px}
+.ham{display:none;border:0;background:none;width:40px;height:40px;color:#fff}header.on .ham,header.sub .ham,header:hover .ham{color:var(--t)}.ham svg{width:28px;height:28px}
+#smap{position:fixed;inset:0;background:rgba(10,31,68,.98);z-index:100;color:#fff;overflow:auto;padding:80px 26px 60px}#smap h3{font-size:21px;border-bottom:2px solid var(--g2);padding-bottom:10px;margin:26px 0 8px;color:#fff}#smap a{display:block;color:#d5dff0;text-decoration:none;padding:9px 0}#smap .x{position:absolute;right:20px;top:14px;border:0;background:none;color:#fff;font-size:42px;line-height:1}
+/* 첫 화면 */
+.hero{position:relative;height:100vh;min-height:720px;overflow:hidden;color:#fff;background:#1d2633}.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;background-size:cover;background-position:center 55%}.slide.act{opacity:1}.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,34,.78),rgba(4,14,34,.42) 55%,rgba(4,14,34,.18)),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 65%,rgba(0,0,0,.45))}
+.hcopy{position:absolute;left:8%;right:5%;top:29%;z-index:2}.hcopy p{font-size:30px;margin-bottom:14px;text-shadow:0 1px 10px rgba(0,0,0,.4)}.hcopy h1{font-family:var(--sc);font-size:clamp(34px,4.5vw,64px);font-weight:800;letter-spacing:-1px;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.hbar{display:flex;gap:6px;margin-top:44px;align-items:center}.hbar i{width:74px;height:22px;position:relative;cursor:pointer}.hbar i::before,.hbar i.act::after{content:"";position:absolute;left:0;top:10px;width:100%;height:3px;background:rgba(255,255,255,.35)}.hbar i.act::after{background:#fff;animation:pg 6s linear forwards}.hbar.stop i.act::after{animation-play-state:paused}@keyframes pg{from{width:0}}.hbar button{width:28px;height:28px;border:1px solid #fff;border-radius:50%;background:none;color:#fff;font-size:10px;margin-left:8px}
+.qtab{position:absolute;left:8%;bottom:64px;z-index:2}.qt{display:inline-flex;border:1.5px solid #fff;border-radius:24px;padding:2px;margin-bottom:20px}.qt button{border:0;background:none;color:#fff;padding:8px 30px;border-radius:20px;font-size:17px;font-weight:600}.qt .act{background:var(--g)}
+.qi{display:flex;gap:10px}.qi a{width:108px;height:104px;border-radius:14px;background:#fff;color:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:700;line-height:1.2;text-align:center;text-decoration:none;transition:.2s}.qi a:first-child{background:var(--g);color:#fff}.qi a:hover{transform:translateY(-4px)}.qi svg{width:36px;height:36px}
+.vcard{position:absolute;right:96px;bottom:64px;width:290px;background:rgba(10,31,68,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 22px;z-index:2}.vcard b{font-size:18px}.vcard ul{margin-top:10px}.vcard li{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);padding:8px 0;font-size:15px}.vcard li em{font-style:normal;font-weight:700}
+.scr{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;font-size:14px;text-align:center}.scr span{display:block;width:28px;height:28px;border:1px solid #fff;border-radius:50%;margin:5px auto 0}
+.dyn{padding:110px 0;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(59,130,246,.25),transparent 40%),var(--dk)}.dw{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center;max-width:1360px;margin:0 auto;padding:0 40px}
+.dp{height:440px;border-radius:30px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:44px;background:linear-gradient(135deg,var(--c1),var(--c2));transition:background .4s}.dp::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 110% -10%,rgba(255,255,255,.1) 0 2px,transparent 2px 30px)}.dp svg{position:absolute;right:10%;top:9%;width:220px;height:220px;opacity:.38}.dp *{position:relative}.dp svg{position:absolute}.dp small{font-size:19px;opacity:.9}.dp b{font-size:clamp(46px,6vw,86px);font-weight:800;line-height:1.1;letter-spacing:-2px}.dp span{font-size:17px;opacity:.85;margin-top:6px}
+.dt{display:flex;gap:26px;margin-bottom:38px;flex-wrap:wrap}.dt button{border:0;background:none;color:#8fa3c4;font-size:20px;font-weight:700;padding-bottom:7px;border-bottom:2px solid transparent}.dt .act{color:var(--dc);border-color:var(--dc)}.db h2{font-family:var(--gm);font-size:36px;line-height:1.35;margin:0 0 26px}.db li{display:flex;gap:16px;align-items:center;padding:15px 0;border-bottom:1px dashed rgba(255,255,255,.22);font-size:19px}.db li i{flex:none;width:38px;height:38px;border:1px solid var(--dc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:700}
+.sec{padding:90px 0}.sec.bg{background:#edf2fa}.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:30px}.sh h2{font-family:var(--gm);font-size:38px;line-height:1.25;letter-spacing:-.5px}.sh p{color:var(--m)}.plus{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--g);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;line-height:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}.pc{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(15,40,90,.11);display:flex;flex-direction:column;transition:transform .2s}.pc:hover{transform:translateY(-4px)}
+.pa{min-height:168px;color:#fff;padding:20px 22px;display:flex;flex-direction:column;position:relative;overflow:hidden}.pa::before{content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border-radius:50%;border:34px solid rgba(255,255,255,.1)}.pa small{opacity:.85;font-weight:600}.pa strong{margin:auto 0 0;font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.5px;position:relative}
+.px{padding:20px 22px 24px;flex:1}.px .st{margin-bottom:8px;display:inline-block}.px p{font-size:16px;color:#444}.px li{font-size:14.5px;color:var(--m);margin-top:8px}.px li b{color:var(--t);margin-right:8px}
+.few{display:flex;flex-wrap:wrap}.few .pc{flex:0 0 283px}.more{flex:1 1 283px;min-height:200px;border-radius:18px;border:2px dashed #b4c7e6;background:#f5f9ff;color:var(--dk);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;gap:6px}.more b{font-family:var(--gm);font-size:23px}.more span{color:var(--m)}.more em{font-style:normal;color:var(--g);font-weight:700;margin-top:10px}.more:hover{border-color:var(--g)}
+@media(max-width:680px){.few .pc{flex:1 1 100%}}
+.empty{background:#fff;border:1px dashed #b9c7dd;border-radius:18px;padding:46px 20px;text-align:center;color:var(--m)}
+.two2{display:grid;grid-template-columns:1.9fr 1fr;gap:22px}.box{background:#fff;border-radius:12px;padding:32px;min-width:0}.box h3{font-family:var(--gm);font-size:23px;margin:0 0 18px;display:flex;justify-content:space-between;align-items:center}.box .plus{width:30px;height:30px;font-size:18px;border-width:1px;color:#333;border-color:#999}
+.cr{display:grid;grid-template-columns:1fr 150px 52px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #eef1f5}.cr i{display:block;height:9px;border-radius:5px;background:#e6edf8;overflow:hidden}.cr i u{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#1f5fd1,#3bb273)}.cr b{text-align:right;color:var(--g);font-size:19px}
+.bn{border-radius:12px;padding:36px 32px;color:var(--dk);background:linear-gradient(rgba(224,235,252,.9),rgba(224,235,252,.78)),url(img/campus-dosaeng2.jpg) center/cover;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.bn small{color:var(--g);font-weight:800}.bn h3{font-family:var(--sc);font-size:26px;line-height:1.4;margin:8px 0 22px}
+/* 하위 화면 */
+.svis{height:300px;margin-top:var(--hd);background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.46)),var(--sv) center 45%/cover #1d2633;position:relative;text-align:center;padding-top:82px;color:#fff}.svis .bc{font-size:15px;text-shadow:0 1px 6px rgba(0,0,0,.6)}.svis .bc b{color:#9cc2ff;margin:0 6px}.svis h1{font-family:var(--sc);font-size:39px;font-weight:800;margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.snav{position:absolute;left:0;right:0;bottom:-26px;margin:auto;max-width:var(--w);padding:0 20px;display:flex}.snav select{width:215px;height:56px;border:1px solid var(--line);border-radius:0;background:#fff;padding:0 16px;color:#444}.snav select+select{border-left:0}
+main.cont{max-width:var(--w);margin:0 auto;padding:92px 20px 110px;min-height:50vh}main.cont::before{content:attr(data-en);display:flex;align-items:center;gap:12px;color:var(--g);font-weight:800;font-size:14px;letter-spacing:2px;background:linear-gradient(90deg,#1f5fd1,#3bb273) 0 50%/28px 3px no-repeat;padding-left:40px}
+h2{font-family:var(--gm);font-size:33px;line-height:1.35;letter-spacing:-.5px;margin:8px 0 14px}h3{font-size:21px;line-height:1.4;margin:38px 0 12px}main.cont>h3,#pn>h3,.eh{padding-left:13px;border-left:5px solid var(--g)}.sub{color:var(--m)}.sm{font-size:15px}.lead{font-size:19px;line-height:1.8;color:#444;max-width:52em}
+.bs{display:flex;flex-wrap:wrap;gap:10px}.b{border:1.5px solid var(--g);background:var(--g);color:#fff;border-radius:26px;padding:11px 28px;font-weight:700;text-decoration:none;display:inline-block;transition:.15s}.b:hover{background:#174ba8}.b.w{background:#fff;color:var(--g)}.b.w:hover{background:var(--gl)}.b.s{padding:6px 17px;font-size:15px}.b.del{border-color:var(--no);background:#fff;color:var(--no)}.b.del:hover{background:var(--nob)}.b:disabled{opacity:.5}
+.item{border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-top:18px;background:#fff}.item>h3,.item .row h3{margin:0 0 6px}.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.row .r{margin-left:auto}
+.st{font-size:14px;font-weight:700;border-radius:14px;padding:2px 13px;background:var(--gl);color:var(--b);white-space:nowrap}.st.선정,.st.제출{background:var(--okb);color:var(--ok)}.st.보완,.st.대기{background:var(--wab);color:var(--wa)}.st.제외{background:var(--nob);color:var(--no)}
+.f{margin-top:28px;border:0;min-width:0}.f>label,.f>legend{font-weight:700;font-size:18px;display:block;margin-bottom:7px}.f .h{color:var(--m);font-size:15px;margin-bottom:8px}.rq{color:var(--no)}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid #c5cfde;border-radius:10px;padding:12px 15px;background:#fff}input:focus,textarea:focus,select:focus{border-color:var(--g)}textarea{min-height:110px;resize:vertical}
+.op{display:flex;gap:10px;padding:7px 0;align-items:flex-start}.op input{margin-top:6px;flex:none;width:18px;height:18px;accent-color:var(--g)}.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:9px}.ops .op{border:1px solid #d6deea;border-radius:10px;padding:11px 15px;cursor:pointer;background:#fff}.ops .op:hover{border-color:var(--g)}.ops .op:has(:checked){border-color:var(--g);background:var(--gl);font-weight:600}.etc{margin-top:9px}
+.prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:34px 0 10px}.prog li{position:relative;text-align:center;font-weight:600;color:#8a94a6;font-size:16px}.prog li::before{content:attr(data-n);display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:#e3e9f3;color:#66728a;font-weight:700;position:relative;z-index:1}.prog li+li::after{content:"";position:absolute;top:22px;left:-50%;width:100%;height:2px;background:#d5deec}.prog .on{color:var(--b)}.prog .on::before{background:var(--b);color:#fff}.prog li.on+li.on::after{background:var(--b)}
+.msg{border-radius:12px;padding:14px 20px;margin-top:18px;background:var(--wab);color:var(--wa)}.msg.e{background:var(--nob);color:var(--no)}.msg.o{background:var(--okb);color:var(--ok)}
+dl{display:grid;grid-template-columns:140px 1fr;margin-top:12px;border-top:2px solid var(--b)}dt,dd{padding:11px 14px;border-bottom:1px solid var(--line)}dt{background:#f4f7fc;font-weight:600}dd{white-space:pre-wrap;min-width:0}details>summary{cursor:pointer;color:var(--b);font-weight:600;margin-top:10px}
+.tw{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:640px;border-top:2px solid var(--b)}th,td{border-bottom:1px solid var(--line);padding:13px 12px;text-align:left;vertical-align:middle}th{font-size:15.5px;background:#f4f7fc;white-space:nowrap}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tab{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}.tab button{border:2px solid transparent;border-radius:12px;background:#f0f4fa;padding:10px 24px;font-weight:700;font-size:18px;color:#66728a}.tab .on{border-color:var(--b);background:#fff;color:var(--b)}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}.nums div{border:1px solid #e3e8f0;border-radius:14px;padding:16px 8px;text-align:center;background:linear-gradient(135deg,#f6f9ff,#fff)}.nums b{display:block;font-size:32px;line-height:1.2;color:var(--b);font-weight:800}
+.key{font-family:ui-monospace,Consolas,monospace;font-size:21px;font-weight:700;letter-spacing:.04em}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px}
+.flow{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:center;margin:30px 0 14px}.flow div{border-radius:14px;padding:24px 14px;text-align:center;color:#fff;background:linear-gradient(135deg,#1d4f9a,#1f5fd1)}.flow div:nth-of-type(2){background:linear-gradient(135deg,#1f5fd1,#3b82f6)}.flow div:nth-of-type(3){background:linear-gradient(135deg,#1f8a4c,#4fb35f)}.flow b{display:block;font-size:22px}.flow i{text-align:center;font-style:normal;color:#8ba6d2;font-weight:700}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}.kg div{border:1px solid var(--line);border-top:4px solid var(--g);border-radius:10px;padding:22px}.kg b{display:block;font-size:19px;margin-bottom:6px}.kg p{color:#555;font-size:16px}
+.lst li{display:grid;grid-template-columns:62px 190px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:12px}.lst i{width:46px;height:46px;border-radius:50%;background:var(--b);color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}.lst b{font-size:19px}.lst p{color:#555}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#1f5fd1,#0b1f45);color:#fff;border-radius:18px;padding:28px 32px;margin-top:40px}.cta b{display:block;font-size:22px}.cta .b{background:#fff;color:#0b1f45;border-color:#fff}
+.faq details{border-bottom:1px solid var(--line)}.faq summary{margin:0;padding:20px 8px;font-weight:600;font-size:18px;color:var(--t);list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::before{content:"Q";color:var(--g);font-weight:800;margin-right:14px}.faq p{padding:0 8px 22px 36px;color:#555}
+/* 꼬리·떠 있는 단추 */
+footer{background:#2b2b2b;color:#b5b5b5;font-size:15px}.fl{border-bottom:1px solid #3f3f3f}.fl .in{display:flex;flex-wrap:wrap;gap:6px 34px;padding-top:18px;padding-bottom:18px}footer a{color:#ddd;text-decoration:none}.fb{display:flex;align-items:center;gap:40px;padding-top:32px;padding-bottom:40px}footer .logo{color:#fff}
+.quick{position:fixed;right:24px;bottom:calc(24px + var(--db,0px));z-index:40;display:flex;flex-direction:column;gap:10px}.quick a,.quick button{width:56px;height:56px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:13px;font-weight:700;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.25)}.quick button{background:#333;font-size:22px}
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff7df;border-top:1px solid #ecd696;color:#6b4300;font-size:14px;height:46px}.demo .d{display:flex;gap:8px;align-items:center;height:100%;padding:0 20px;overflow-x:auto;white-space:nowrap}.demo button{border:1px solid #d9b777;background:#fff;border-radius:14px;padding:3px 13px;font-weight:600}
+@media(max-width:1180px){nav,.hd .pills{display:none}.ham{display:block;margin-left:auto}.hd{padding:0 20px;height:68px}.topbar{padding:0 20px}:root{--hd:108px}.vcard{display:none}.dw{grid-template-columns:1fr;gap:44px}.dp{height:300px}.two2{grid-template-columns:1fr}}
+@media(max-width:680px){body{font-size:16px}.topbar{display:none}:root{--hd:64px}.hd{height:64px}.logo b{font-size:17px}.logo em{font-size:17px}.logo small{display:none}.hero{min-height:640px;height:calc(100vh - 46px)}.hcopy{left:20px;right:20px;top:21%}.hcopy p{font-size:18px}.hcopy h1{font-size:33px}.hbar{margin-top:26px}.hbar i{width:48px}.qtab{left:16px;right:16px;bottom:34px}.qt button{padding:7px 15px;font-size:15px}.qi{gap:8px}.qi a{width:25%;max-width:84px;height:84px;font-size:12.5px;gap:6px}.qi svg{width:26px;height:26px}.scr{display:none}
+.dyn{padding:60px 0}.dw{padding:0 20px}.dp{height:230px;padding:26px;border-radius:20px}.dp svg{width:120px;height:120px}.dt{gap:18px;margin-bottom:22px}.dt button{font-size:16px}.db h2{font-size:25px}.db li{font-size:16px}.sec{padding:56px 0}.sh h2{font-size:27px}.box{padding:22px 18px}.cr{grid-template-columns:1fr 60px 34px}
+.svis{height:auto;padding:34px 16px 0}.svis h1{font-size:28px}.snav{position:static;padding:22px 0 16px}.snav select{width:50%;height:46px;font-size:15px;padding:0 10px}main.cont{padding:40px 18px 70px}h2{font-size:26px}h3{font-size:19px}.lead{font-size:17px}.item{padding:20px 17px}dl{grid-template-columns:1fr}dt{border-bottom:0;padding:8px 12px 4px;font-size:14px}dd{padding:4px 12px 10px}.row .r{margin-left:0}.nums{grid-template-columns:repeat(3,1fr);gap:8px}.prog li{font-size:13px}.prog li::before{width:36px;height:36px}.prog li+li::after{top:17px}.tab button{padding:7px 14px;font-size:15.5px}.flow{grid-template-columns:1fr;gap:6px}.flow i{transform:rotate(90deg)}.lst li{grid-template-columns:46px 1fr auto;gap:8px 12px;padding:15px}.lst p{grid-column:2/-1}.fb{flex-direction:column;align-items:flex-start;gap:16px}.quick{right:12px;bottom:calc(12px + var(--db,0px));gap:8px}.quick a,.quick button{width:46px;height:46px;font-size:10.5px}.b{padding:10px 22px}.quick{opacity:0;pointer-events:none;transition:.2s}header.on~.quick{opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,.demo,.np,.svis,.quick{display:none!important}main.cont{padding:0}}
+</style></head><body>
+<header id="hd"><div class="topbar"><div class="tc"><a href="https://www.ch.ac.kr" target="_blank" rel="noopener">춘해보건대학교</a><a href="https://anchor.eyefun.org" target="_blank" rel="noopener">앵커사업단</a></div><button type="button" class="share" id="sh">홈페이지 공유</button></div>
+<div class="hd"><a class="logo" href="#/" aria-label="춘해보건대학교 문제해결형 부트캠프 첫 화면"><b>춘해보건대학교 <em>BOOTCAMP</em></b><small>CHOONHAE HEALTH SCIENCES UNIVERSITY PROBLEM-SOLVING BOOTCAMP</small></a><nav aria-label="주 메뉴"><ul class="gnb" id="nav"></ul></nav><div class="pills"><a class="pill bl" href="#/submit">문제 등록</a><a class="pill" href="#/my">내 업무</a></div><button type="button" class="ham" id="hm" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M6 12h15M3 18h18"/></svg></button></div></header>
+<div id="smap" hidden></div>
+<div id="vis"></div>
+<main id="app"></main>
+<footer><div class="fl"><div class="in"><a href="#/about">사업 개요</a><a href="#/process">진행 절차</a><a href="#/problems">공개된 문제</a><a href="#/faq">자주 묻는 질문</a></div></div><div class="in fb"><a class="logo" href="#/"><b>춘해보건대학교 <em>BOOTCAMP</em></b><small>CHOONHAE HEALTH SCIENCES UNIVERSITY PROBLEM-SOLVING BOOTCAMP</small></a><div>울산광역시 울주군 웅촌면 대학길 9 춘해보건대학교<br>첨단산업 인재양성 부트캠프(문제해결형) TF팀 · Tel 052-270-0331</div></div></footer>
+<div class="quick"><a href="#/submit">문제<br>등록</a><button type="button" id="up" aria-label="맨 위로">↑</button></div>
+<div id="demo"></div>
+<script>// 체험용: 구글 시트 대신 브라우저 메모리에 저장
+var __M={},__PR={},__C={};
+function __Sheet(){this.v=[]}
+__Sheet.prototype={getDataRange(){const s=this;return{getValues:()=>s.v.map(r=>r.slice())}},appendRow(r){this.v.push(r.slice())},setFrozenRows(){},deleteRow(n){this.v.splice(n-1,1)},getRange(r,c,h,w){const s=this;return{setValues(x){s.v[r-1]=x[0].slice()}}}};
+var __SS={getId:()=>'demo',insertSheet:n=>__M[n]=new __Sheet(),getSheetByName:n=>__M[n]};
+var SpreadsheetApp={create:()=>__SS,openById:()=>__SS,flush(){}},LockService={getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},
+PropertiesService={getScriptProperties:()=>({getProperty:k=>__PR[k]||null,setProperty:(k,v)=>{__PR[k]=v}})},CacheService={getScriptCache:()=>({get:k=>__C[k]||null,put:(k,v)=>{__C[k]=v}})},
+ContentService={MimeType:{JSON:1},createTextOutput:t=>({t,setMimeType(){return this}})},
+Utilities={DigestAlgorithm:{SHA_256:1},computeDigest:(a,s)=>{const o=[];for(let k=0;k<32;k++){let h=2166136261^(k*7919);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);o.push(((h>>>8)&255)-128)}return o},
+getUuid:()=>'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16)),formatDate:d=>new Date(d.getTime()+9*36e5).toISOString().slice(0,19).replace('T',' ')};
+/**
+ * 부트캠프 운영 플랫폼 1차 시범판: 구글 시트 저장 프로그램
+ * 처음 한 번 setup() 을 실행하면 시트와 사업단 관리자 접속 열쇠가 만들어집니다(실행 로그에 표시).
+ * 웹 앱 배포: 실행 계정 = 나, 액세스 권한 = 모든 사용자
+ */
+const TB = { P: '문제', R: '검토', S: '채점', U: '사용자', L: '이력', C: '설정' };
+const HEAD = ['번호', '요약', '상태', '수정일시', '내용(JSON)'];
+const STATES = ['접수', '검토중', '보완', '심의', '선정', '제외'];
+const AREAS = ['보건', '사회', '정책', '공학·AI', '내부'];
+const ROLES = ['admin', 'mentor', 'judge'];
+const DEF_CRIT = [
+  { t: '현장 필요성·기관 참여 의지', m: 25 }, { t: '학생 수행 가능성(15주, 4~6명)', m: 25 },
+  { t: '현장 적용·후속 실증 가능성', m: 20 }, { t: 'AI 활용 적합성', m: 15 }, { t: '교육 적합성·전공 융합', m: 15 }];
+// 접수 항목: s=글자, m=여러 개 선택. 여기 없는 항목은 저장하지 않음
+const FIELDS = {
+  title: ['s', 80, 1], prob: ['s', 2000, 1], kind: ['s', 60, 1], who: ['m', 60, 1], freq: ['s', 60, 1], worry: ['m', 60, 1], tried: ['s', 2000, 0],
+  goal: ['s', 2000, 1], want: ['m', 60, 1], others: ['s', 60, 1], link: ['s', 80, 1], linkorg: ['s', 200, 0],
+  open: ['m', 60, 1], care: ['m', 60, 0], dup: ['s', 30, 1], dupname: ['s', 200, 0], join: ['m', 60, 1], mou: ['s', 80, 1], pub: ['s', 40, 1],
+  org: ['s', 80, 1], area: ['s', 60, 1], biz: ['s', 60, 1], agree: ['s', 10, 1], cname: ['s', 40, 0], cpos: ['s', 60, 0], ctel: ['s', 100, 0]
+};
+const REV = { def: 2000, major: 300, output: 1000, ai: 1000, risk: 1000, level: 20, verdict: 20, memo: 2000 };
+
+function doGet() { return out_({ ok: 1, name: 'boot' }); }
+function doPost(e) {
+  let q; try { q = JSON.parse(e.postData.contents); } catch (x) { return out_({ err: '요청을 읽지 못했습니다.' }); }
+  return out_(handle_(q));
+}
+function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function fail_(m) { const e = new Error(m); e.user = 1; throw e; }
+
+const PUBLIC = { info: info_, submit: submit_, status: status_, revise: revise_ };
+const AUTHED = { me: ['', me_], review: ['mentor', review_], score: ['judge', score_], all: ['admin', all_], assign: ['admin', assign_], state: ['admin', state_],
+  publish: ['admin', publish_], userAdd: ['admin', userAdd_], userKey: ['admin', userKey_], userOff: ['admin', userOff_], crit: ['admin', crit_], open: ['admin', open_] };
+const WRITES = ['submit', 'revise', 'review', 'score', 'assign', 'state', 'publish', 'userAdd', 'userKey', 'userOff', 'crit', 'open'];
+
+function handle_(q) {
+  let lock = null;
+  try {
+    const a = String(q && q.a || '');
+    if (WRITES.indexOf(a) >= 0) { lock = LockService.getScriptLock(); if (!lock.tryLock(20000)) fail_('접속이 몰려 있습니다. 잠시 뒤 다시 눌러 주십시오.'); }
+    if (Object.prototype.hasOwnProperty.call(PUBLIC, a)) return Object.assign({ ok: 1 }, PUBLIC[a](q));
+    if (!Object.prototype.hasOwnProperty.call(AUTHED, a)) fail_('알 수 없는 요청입니다.');
+    const u = auth_(q.key), need = AUTHED[a][0];
+    if (need && u.roles.indexOf(need) < 0) fail_('이 일을 할 권한이 없습니다.');
+    return Object.assign({ ok: 1 }, AUTHED[a][1](q, u));
+  } catch (x) {
+    if (x && x.user) return { err: x.message };
+    console.error(x && x.stack || x); return { err: '처리하지 못했습니다. 잠시 뒤 다시 시도해 주십시오.' };
+  } finally { if (lock) { try { SpreadsheetApp.flush(); } catch (x) {} lock.releaseLock(); } }
+}
+
+/* ---------- 저장 ---------- */
+let SS_ = null;
+function sh_(t) {
+  if (!SS_) SS_ = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID'));
+  return SS_.getSheetByName(t);
+}
+function rows_(t) { const v = sh_(t).getDataRange().getValues(); return v.slice(1).map((r, i) => ({ row: i + 2, id: String(r[0]), d: JSON.parse(r[4]) })); }
+function find_(t, id) { return rows_(t).filter(r => r.id === id)[0] || null; }
+function safe_(s) { s = String(s == null ? '' : s).slice(0, 300); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; }
+function put_(t, id, sum, st, d) {
+  const j = JSON.stringify(d); if (j.length > 45000) fail_('내용이 너무 깁니다. 줄여서 다시 저장해 주십시오.');
+  const v = [safe_(id), safe_(sum), safe_(st), now_(), j], f = find_(t, id), s = sh_(t);
+  if (f) s.getRange(f.row, 1, 1, 5).setValues([v]); else s.appendRow(v);
+}
+function putP_(p) { put_(TB.P, p.no, p.a.title + ' / ' + p.a.org, p.st, p); }
+function log_(who, what, no) { sh_(TB.L).appendRow([safe_(no || ''), safe_(what), safe_(who), now_(), '{}']); }
+function now_() { return Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss'); }
+function hash_(s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s)).map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join(''); }
+function rand_() { return Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''); }
+function s_(v, n) { return String(v == null ? '' : v).trim().slice(0, n); }
+function norm_(s) { return String(s || '').replace(/주식회사|\(\s*주\s*\)|㈜/g, '').replace(/[\s()·.,]/g, '').toLowerCase(); }
+
+/* ---------- 사용자 ---------- */
+function auth_(key) {
+  key = String(key || ''); if (key.length < 40) fail_('로그인이 필요합니다.');
+  const h = hash_(key), f = rows_(TB.U).filter(r => r.d.h === h && r.d.on)[0];
+  if (!f) fail_('접속 열쇠가 맞지 않거나 사용이 중지되었습니다. 사업단에 문의해 주십시오.');
+  return f.d;
+}
+function pubU_(u) { return { id: u.id, name: u.name, org: u.org, area: u.area, roles: u.roles, on: u.on }; }
+function users_() { return rows_(TB.U).map(r => r.d); }
+function userAdd_(q, me) {
+  const name = s_(q.name, 40), org = s_(q.org, 80), area = s_(q.area, 20), roles = [].concat(q.roles || []).filter(r => ROLES.indexOf(r) >= 0);
+  if (!name || !org || !roles.length || AREAS.indexOf(area) < 0) fail_('성명, 소속, 영역, 역할을 모두 입력해 주십시오.');
+  const all = users_();
+  if (all.some(u => u.name === name && norm_(u.org) === norm_(org))) fail_('이미 등록된 분입니다. 한 분은 한 번만 등록하고 역할을 함께 지정합니다.');
+  const key = rand_(), id = 'U' + String(all.length + 1).padStart(3, '0');
+  put_(TB.U, id, name + ' / ' + org, roles.join(','), { id: id, name: name, org: org, area: area, roles: roles, on: 1, h: hash_(key) });
+  log_(me.name, '사용자 등록 ' + id); return { key: key, id: id };
+}
+function getU_(id) { const f = find_(TB.U, String(id)); if (!f) fail_('사용자를 찾지 못했습니다.'); return f.d; }
+function userKey_(q, me) { const u = getU_(q.id), key = rand_(); u.h = hash_(key); u.on = 1; put_(TB.U, u.id, u.name + ' / ' + u.org, u.roles.join(','), u); log_(me.name, '접속 열쇠 재발급 ' + u.id); return { key: key }; }
+function userOff_(q, me) { const u = getU_(q.id); if (u.id === me.id) fail_('본인 계정은 중지할 수 없습니다.'); u.on = 0; put_(TB.U, u.id, u.name + ' / ' + u.org, '중지', u); log_(me.name, '사용 중지 ' + u.id); return {}; }
+
+/* ---------- 설정 ---------- */
+function getCrit_() { const f = find_(TB.C, 'crit'); return f ? f.d : DEF_CRIT; }
+// 시험 모드(기본값): 사업단 관리자로 들어온 사람만 문제를 등록할 수 있음
+function isOpen_() { const f = find_(TB.C, 'open'); return !!(f && f.d.on); }
+function open_(q, me) { put_(TB.C, 'open', '실제 접수', q.on ? '열림' : '닫힘', { on: q.on ? 1 : 0 }); log_(me.name, q.on ? '실제 접수 열기' : '실제 접수 닫기'); return {}; }
+function crit_(q, me) {
+  const c = [].concat(q.crit || []).map(x => ({ t: s_(x.t, 60), m: Number(x.m) })).filter(x => x.t);
+  if (!c.length || c.some(x => !(x.m > 0 && x.m <= 100)) || c.reduce((n, x) => n + x.m, 0) !== 100) fail_('배점의 합이 100점이어야 합니다.');
+  if (rows_(TB.S).length) fail_('이미 채점이 시작되어 기준표를 바꿀 수 없습니다.');
+  put_(TB.C, 'crit', '심의 기준표', '', c); log_(me.name, '심의 기준표 변경'); return {};
+}
+
+/* ---------- 기업·기관 ---------- */
+function answers_(d) {
+  const o = {}; d = d || {};
+  Object.keys(FIELDS).forEach(k => {
+    const f = FIELDS[k]; let v = d[k];
+    if (f[0] === 'm') { v = [].concat(v || []).map(x => s_(x, f[1])).filter(String).slice(0, 12); if (f[2] && !v.length) fail_('필수 항목이 비어 있습니다.'); }
+    else { v = s_(v, f[1]); if (f[2] && !v) fail_('필수 항목이 비어 있습니다.'); }
+    o[k] = v;
+  });
+  if (o.agree !== '예') { o.agree = '아니오'; o.cname = o.cpos = o.ctel = ''; }
+  else if (!o.cname || !o.ctel) fail_('연락에 동의하신 경우 성명과 연락처를 적어 주십시오.');
+  if (/\d{6}\s*-\s*[1-8]\d{6}/.test(JSON.stringify(o))) fail_('주민등록번호로 보이는 숫자가 있습니다. 지우고 다시 제출해 주십시오.');
+  return o;
+}
+function info_() {
+  return { open: isOpen_(), crit: getCrit_(), list: rows_(TB.P).map(r => r.d).filter(p => p.show && p.st === '선정').map(p => ({ no: p.no, title: p.show.title, sum: p.show.sum, major: p.show.major, org: p.a.pub === '기관명과 내용 모두 가능' ? p.a.org : '' })) };
+}
+function submit_(q) {
+  if (q.hp) return { no: '-', code: '-' };
+  if (!isOpen_()) { let ok = 0; try { ok = auth_(q.key).roles.indexOf('admin') >= 0; } catch (x) {} if (!ok) fail_('지금은 시험 운영 중이라 문제를 접수하지 않습니다.'); }
+  const c = CacheService.getScriptCache(), n = Number(c.get('sub') || 0); if (n >= 60) fail_('접수가 몰려 있습니다. 한 시간 뒤 다시 제출해 주십시오.');
+  const a = answers_(q.d), code = rand_().slice(0, 12).toUpperCase();
+  c.put('sub', String(n + 1), 3600);
+  const last = rows_(TB.P).reduce((m, r) => Math.max(m, Number(r.id.split('-')[1]) || 0), 0), no = 'P27-' + String(last + 1).padStart(3, '0');
+  putP_({ no: no, st: '접수', a: a, ch: hash_(code), at: now_(), mentors: [], ver: 1, memo: '' });
+  log_('제안 기관', '문제 접수', no); return { no: no, code: code };
+}
+function own_(q) {
+  const f = find_(TB.P, s_(q.no, 20).toUpperCase());
+  if (!f || f.d.ch !== hash_(s_(q.code, 20).toUpperCase())) fail_('접수번호 또는 확인번호가 맞지 않습니다.');
+  return f.d;
+}
+function status_(q) { const p = own_(q); return { no: p.no, st: p.st, at: p.at, ver: p.ver, memo: p.st === '보완' || p.st === '제외' ? p.memo : '', a: p.a }; }
+function revise_(q) {
+  const p = own_(q); if (['접수', '보완'].indexOf(p.st) < 0) fail_('지금은 내용을 고칠 수 없는 단계입니다.');
+  const a = answers_(q.d);
+  sh_(TB.L).appendRow([p.no, '수정 전 내용(' + p.ver + '판)', '제안 기관', now_(), JSON.stringify(p.a)]);
+  p.a = a; p.ver++;
+  if (p.st === '보완') { p.st = p.mentors.length ? '검토중' : '접수'; rows_(TB.R).filter(r => r.d.no === p.no).forEach(r => { r.d.done = 0; put_(TB.R, r.id, r.d.no, '재검토', r.d); }); }
+  putP_(p); return { st: p.st };
+}
+
+/* ---------- 멘토와 위원 ---------- */
+function strip_(p) { const a = Object.assign({}, p.a); delete a.cname; delete a.cpos; delete a.ctel; delete a.agree; return { no: p.no, st: p.st, ver: p.ver, at: p.at, a: a }; }
+function blocked_(p, u, revs) {
+  if (norm_(p.a.org) === norm_(u.org)) return '소속 기관의 문제';
+  if (p.mentors.indexOf(u.id) >= 0 || revs.some(r => r.no === p.no && r.by === u.id)) return '직접 검토한 문제';
+  return '';
+}
+function me_(q, u) {
+  const o = { me: pubU_(u) }, ps = rows_(TB.P).map(r => r.d), revs = rows_(TB.R).map(r => r.d);
+  if (u.roles.indexOf('mentor') >= 0) o.reviews = ps.filter(p => p.mentors.indexOf(u.id) >= 0).map(p => Object.assign(strip_(p), { my: revs.filter(r => r.no === p.no && r.by === u.id)[0] || null }));
+  if (u.roles.indexOf('judge') >= 0) {
+    const sc = rows_(TB.S).map(r => r.d); o.crit = getCrit_();
+    o.judges = ps.filter(p => p.st === '심의').map(p => {
+      const b = blocked_(p, u, revs); if (b) return { no: p.no, a: { title: p.a.title }, blocked: b };
+      return Object.assign(strip_(p), { revs: revs.filter(r => r.no === p.no && r.done).map(r => r.d), my: sc.filter(s => s.no === p.no && s.by === u.id)[0] || null });
+    });
+  }
+  return o;
+}
+function getP_(no) { const f = find_(TB.P, String(no)); if (!f) fail_('문제를 찾지 못했습니다.'); return f.d; }
+function review_(q, u) {
+  const p = getP_(q.no); if (p.mentors.indexOf(u.id) < 0) fail_('배정된 문제가 아닙니다.');
+  if (p.st !== '검토중') fail_('지금은 검토 의견을 저장할 수 없는 단계입니다.');
+  const d = {}; Object.keys(REV).forEach(k => d[k] = s_((q.d || {})[k], REV[k]));
+  if (q.done && (!d.def || !d.output || !d.level || ['적합', '보완 필요', '부적합'].indexOf(d.verdict) < 0)) fail_('문제 정의, 15주 결과물, 난이도, 종합 의견은 꼭 적어 주십시오.');
+  put_(TB.R, p.no + ':' + u.id, u.name + ' ' + d.verdict, q.done ? '제출' : '임시저장', { no: p.no, by: u.id, name: u.name, area: u.area, done: q.done ? 1 : 0, ver: p.ver, d: d, at: now_() });
+  if (q.done) log_(u.name, '검토 의견 제출', p.no); return {};
+}
+function score_(q, u) {
+  const p = getP_(q.no); if (p.st !== '심의') fail_('심의 중인 문제가 아닙니다.');
+  const b = blocked_(p, u, rows_(TB.R).map(r => r.d)); if (b) fail_(b + '라 채점할 수 없습니다.');
+  const c = getCrit_(); let v = [];
+  if (!q.avoid) { v = [].concat(q.v || []).map(Number); if (v.length !== c.length || v.some((x, i) => !Number.isInteger(x) || x < 0 || x > c[i].m)) fail_('모든 항목의 점수를 배점 안에서 입력해 주십시오.'); }
+  put_(TB.S, p.no + ':' + u.id, u.name, q.avoid ? '회피' : String(v.reduce((n, x) => n + x, 0)), { no: p.no, by: u.id, name: u.name, v: v, avoid: q.avoid ? 1 : 0, memo: s_(q.memo, 1000), at: now_() });
+  log_(u.name, q.avoid ? '심의 회피 신고' : '채점 저장', p.no); return {};
+}
+
+/* ---------- 사업단 ---------- */
+function grams_(s) { s = String(s).replace(/\s+/g, ''); const o = {}; for (let i = 0; i < s.length - 1; i++) o[s.substr(i, 2)] = 1; return o; }
+function sim_(a, b) { const x = Object.keys(a), y = Object.keys(b); if (!x.length || !y.length) return 0; const n = x.filter(k => b[k]).length; return n / (x.length + y.length - n); }
+function all_() {
+  const ps = rows_(TB.P).map(r => r.d), revs = rows_(TB.R).map(r => r.d), sc = rows_(TB.S).map(r => r.d);
+  const g = ps.map(p => grams_(p.a.title + p.a.prob));
+  const list = ps.map((p, i) => {
+    const s = sc.filter(x => x.no === p.no), t = s.filter(x => !x.avoid).map(x => x.v.reduce((n, y) => n + y, 0)), o = Object.assign({}, p); delete o.ch;
+    o.revs = revs.filter(r => r.no === p.no); o.scores = s; o.avg = t.length ? Math.round(t.reduce((n, x) => n + x, 0) / t.length * 10) / 10 : null;
+    o.like = ps.map((z, k) => ({ no: z.no, t: z.a.title, s: k === i ? 0 : sim_(g[i], g[k]) })).filter(z => z.s >= 0.25).sort((a, b) => b.s - a.s).slice(0, 3);
+    return o;
+  });
+  const rk = list.filter(p => p.avg != null && (p.st === '심의' || p.st === '선정')); rk.forEach(p => p.rank = 1 + rk.filter(z => z.avg > p.avg).length);
+  return { list: list, users: users_().map(pubU_), crit: getCrit_(), locked: sc.length > 0, open: isOpen_() };
+}
+function assign_(q, me) {
+  const p = getP_(q.no); if (['접수', '검토중'].indexOf(p.st) < 0) fail_('접수 또는 검토 중인 문제만 배정할 수 있습니다.');
+  const ids = [].concat(q.ids || []).map(String).filter((x, i, a) => a.indexOf(x) === i), us = ids.map(getU_);
+  if (us.length < 2) fail_('멘토를 2명 이상 골라 주십시오.');
+  us.forEach(u => { if (!u.on || u.roles.indexOf('mentor') < 0) fail_(u.name + ' 님은 멘토로 등록되어 있지 않습니다.'); if (norm_(u.org) === norm_(p.a.org)) fail_(u.name + ' 님은 제안 기관 소속이라 배정할 수 없습니다.'); });
+  if (!us.some(u => u.area === '공학·AI') || !us.some(u => ['보건', '사회', '정책'].indexOf(u.area) >= 0)) fail_('현장 영역(보건·사회·정책) 1명과 공학·AI 1명이 함께 있어야 합니다.');
+  p.mentors = ids; p.st = '검토중'; putP_(p); log_(me.name, '멘토 배정 ' + ids.join(','), p.no); return {};
+}
+function state_(q, me) {
+  const p = getP_(q.no), to = String(q.st), memo = s_(q.memo, 1000);
+  const NEXT = { '접수': ['보완', '제외'], '검토중': ['심의', '보완', '제외'], '심의': ['선정', '보완', '제외'], '보완': ['제외'], '선정': ['심의'], '제외': ['접수'] };
+  if (STATES.indexOf(to) < 0 || NEXT[p.st].indexOf(to) < 0) fail_(p.st + ' 단계에서 바로 ' + to + ' 단계로 바꿀 수 없습니다.');
+  if ((to === '보완' || to === '제외') && !memo) fail_('제안 기관에 보일 사유를 적어 주십시오.');
+  if (to === '심의') { const n = rows_(TB.R).filter(r => r.d.no === p.no && r.d.done && p.mentors.indexOf(r.d.by) >= 0).length; if (n < 2) fail_('검토 의견이 2건 이상 제출되어야 심의에 올릴 수 있습니다.'); }
+  if (to === '선정') {
+    if (!rows_(TB.S).some(r => r.d.no === p.no && !r.d.avoid)) fail_('채점 결과가 없습니다.');
+    if (!(q.chk && q.chk.join && q.chk.dup && q.chk.irb)) fail_('필수 확인 3가지를 모두 확인해야 선정할 수 있습니다.');
+    p.chk = { by: me.name, at: now_() };
+  }
+  if (to === '보완') rows_(TB.S).filter(r => r.d.no === p.no).sort((a, b) => b.row - a.row).forEach(r => { sh_(TB.L).appendRow([p.no, '보완 전 채점', safe_(r.d.name), now_(), JSON.stringify(r.d)]); sh_(TB.S).deleteRow(r.row); });
+  if (to !== '선정') p.show = null;
+  log_(me.name, p.st + ' → ' + to + (memo ? ': ' + memo : ''), p.no); p.st = to; p.memo = memo; putP_(p); return {};
+}
+function publish_(q, me) {
+  const p = getP_(q.no);
+  if (!q.on) p.show = null;
+  else {
+    if (p.st !== '선정') fail_('선정된 문제만 공개할 수 있습니다.');
+    if (!q.ok) fail_('제안 기관과 공개 내용을 확인해야 합니다.');
+    p.show = { title: s_(q.title, 80), sum: s_(q.sum, 500), major: s_(q.major, 200) }; if (!p.show.title || !p.show.sum) fail_('공개할 제목과 설명을 적어 주십시오.');
+  }
+  putP_(p); log_(me.name, q.on ? '홈페이지 공개' : '공개 중지', p.no); return {};
+}
+
+/* ---------- 처음 한 번만 실행 ---------- */
+function setup() {
+  const pr = PropertiesService.getScriptProperties();
+  if (pr.getProperty('SHEET_ID')) { console.log('이미 설치되어 있습니다.'); return ''; }
+  const ss = SpreadsheetApp.create('부트캠프 운영 플랫폼 저장소');
+  Object.keys(TB).forEach(k => { const s = ss.insertSheet(TB[k]); s.appendRow(HEAD); s.setFrozenRows(1); });
+  pr.setProperty('SHEET_ID', ss.getId()); SS_ = ss;
+  const key = rand_(); put_(TB.U, 'U001', '사업단 관리자', 'admin', { id: 'U001', name: '사업단 관리자', org: '춘해보건대학교', area: '내부', roles: ['admin'], on: 1, h: hash_(key) });
+  console.log('사업단 관리자 접속 주소: https://boot.eyefun.org/#/in/' + key); return key;
+}
+// 체험용 가상 자료(실제 기관·사람 아님)
+var DEMO={};
+(function(){
+const A=setup();const call=q=>{const r=handle_(q);if(r.err)throw new Error(q.a+': '+r.err);return r};
+call({a:'open',key:A,on:1});const add=(name,org,area,roles)=>call({a:'userAdd',key:A,name,org,area,roles});
+const m1=add('멘토 가','예시병원','보건',['mentor']),m2=add('멘토 나','예시 AI기업','공학·AI',['mentor']),m3=add('멘토 다','예시복지재단','사회',['mentor','judge']);
+const j1=add('위원 라','예시대학','정책',['judge']),j2=add('위원 마','예시산업협회','공학·AI',['judge']);
+const base={who:['직원·실무자'],freq:'거의 매일',worry:['시간 낭비와 업무 과중'],tried:'',others:'같은 업종 대부분이 겪는다',link:'대학이 연결해 주면 연계할 수 있다',linkorg:'',open:['현장 방문·관찰','담당자·이용자 면담'],care:['개인정보'],dup:'아니다',dupname:'',join:['문제 제시','결과 확인·평가'],mou:'내부 검토가 필요하다',pub:'기관명을 빼면 가능',agree:'예',cname:'담당자',cpos:'예시 부서',ctel:'000-0000-0000'};
+const P=[
+{title:'보호자 알림장 작성 시간 단축',prob:'직원이 어르신마다 하루 상태를 손으로 적어 보호자에게 보내느라 퇴근이 늦어진다. 쓰는 사람마다 내용이 달라 보호자가 다시 전화로 묻는다.',kind:'기록·행정 등 업무 부담',goal:'알림장 한 건을 쓰는 시간이 절반으로 줄고, 빠지는 항목이 없다.',want:['간단한 앱·AI 도구 시제품'],org:'예시 주간돌봄센터',area:'예시시 예시구',biz:'요양·돌봄·복지'},
+{title:'외국인 환자 촬영 자세 안내',prob:'외국인 환자에게 엑스선 촬영 자세와 숨을 참는 시점을 전달하기 어려워 촬영을 다시 하는 경우가 있다.',kind:'외국인 등과의 의사소통',goal:'환자가 안내 화면만 보고 자세를 한 번에 맞춘다.',want:['교육·훈련 자료','간단한 앱·AI 도구 시제품'],org:'예시병원',area:'예시시 예시구',biz:'병원·의원'},
+{title:'치과 재료 유효기간 관리',prob:'치과 재료의 종류가 많아 유효기간이 지난 재료를 늦게 발견한다. 재고를 종이에 적어 두어 누가 언제 썼는지 알기 어렵다.',kind:'물품·시설·작업환경',goal:'유효기간이 한 달 남은 재료를 미리 알 수 있다.',want:['업무 개선안·매뉴얼·점검표'],org:'예시 치과의원',area:'예시시 예시구',biz:'치과'},
+{title:'작업장 넘어짐 위험 찾기',prob:'작업장 바닥의 전선과 턱에 걸려 넘어지는 일이 되풀이된다. 어느 곳이 위험한지 모아 둔 기록이 없다.',kind:'직원·근로자의 건강과 안전',goal:'위험한 곳을 지도로 보고 먼저 고칠 곳을 정한다.',want:['원인을 밝힌 분석 보고서'],org:'예시 제조업체',area:'예시시 예시군',biz:'제조업(조선·자동차·석유화학 등)'},
+{title:'보호자 알림장 내용 통일',prob:'직원이 어르신마다 하루 상태를 손으로 적어 보호자에게 보내는데 쓰는 사람마다 내용이 달라 보호자가 다시 전화로 묻는다.',kind:'기록·행정 등 업무 부담',goal:'누가 써도 같은 항목이 들어간다.',want:['업무 개선안·매뉴얼·점검표'],org:'예시 요양원',area:'예시시 예시구',biz:'요양·돌봄·복지'}];
+const R=P.map(p=>call({a:'submit',d:Object.assign({},base,p)}));
+const rv=(k,no,verdict)=>call({a:'review',key:k,no,done:1,d:{def:'현장에서 확인한 불편을 한 가지 상황으로 좁혀 다시 적음',major:'간호, 사회복지, 방사선',output:'시제품 1종과 사용 안내서',ai:'문장 초안 작성과 분류에 활용',risk:'실제 이용자 정보는 쓰지 않고 모의 자료를 사용',level:'종합설계형',verdict,memo:'참여 가능한 담당자를 먼저 정하면 좋겠습니다.'}});
+[0,2,3].forEach(i=>call({a:'assign',key:A,no:R[i].no,ids:[m1.id,m2.id]}));
+[0,2].forEach(i=>{rv(m1.key,R[i].no,'적합');rv(m2.key,R[i].no,i?'보완 필요':'적합');call({a:'state',key:A,no:R[i].no,st:'심의'})});
+call({a:'score',key:j1.key,no:R[0].no,v:[22,21,16,13,12],memo:''});call({a:'score',key:j2.key,no:R[0].no,v:[20,22,17,12,13],memo:''});
+call({a:'state',key:A,no:R[0].no,st:'선정',chk:{join:1,dup:1,irb:1}});
+call({a:'publish',key:A,no:R[0].no,on:1,ok:1,title:P[0].title,sum:'돌봄기관 직원이 보호자에게 보내는 하루 소식을 더 빠르고 빠짐없이 쓰도록 돕는 문제입니다.',major:'간호, 사회복지, 유아교육'});
+DEMO={admin:A,mentor:m2.key,judge:j1.key,no:R[1].no,code:R[1].code};
+})();
+</script>
+<script>
+const API="";
+var EX=[{"name":"병원 병동·간호","list":["의약품 표시 용어와 그림 기호의 오해 예방: 환자가 약에 표시된 용어나 그림 기호의 뜻을 잘못 이해할 수 있음 (결과물 예: 쉬운 말로 쓴 복약 안내문)","신규 간호사의 처치 준비물 및 절차 확인: 신규 간호사가 처음 하는 처치의 준비물과 순서를 바로 찾기 어려움 (결과물 예: 간호 절차 검색 도구)","병동 물품·장비 탐색 시간 단축: 병동에서 물품과 장비를 찾느라 환자를 돌볼 시간이 줄어듦 (결과물 예: 병동 물품 위치·유효기간 목록)","연속 야간근무 간호사 수면 부족·피로 관리: 연속 야간근무로 간호사의 수면 시간이 부족해지고 피로가 쌓임 (결과물 예: 근무·휴식 시간 점검표)","투약 전 약물 종류·용량과 처방 내용 대조: 투약 직전 약의 종류와 용량이 처방과 일치하는지 확인하기 어려움 (결과물 예: 모의 투약 전 처방 대조 도구)","금식 미준수로 인한 수술·검사 당일 취소 예방: 금식 지침을 지키지 않아 수술이나 검사가 당일 취소되는 경우가 있음 (결과물 예: 금식 안내·확인 도구)","입원환자 식사량 기록 정확도 향상: 입원환자의 식사량을 눈대중으로 기록해 실제 섭취량과 차이가 날 수 있음 (결과물 예: 식사량 기록 도구)","근무 교대 시 환자 폭언·폭행 사례 인계: 다음 근무자가 환자의 폭언이나 폭행 사실을 미리 알기 어려움 (결과물 예: 근무자용 사건 요약표)","욕창 예방을 위한 자세 유지 시간·압력 집중 부위 확인: 욕창 예방을 위해 환자가 같은 자세를 유지한 시간과 압력이 집중되는 부위를 확인하기 어려움 (결과물 예: 체압 분포 비교·자세 확인 도구)","입원환자 양치 후 덜 닦인 부위 확인: 입원환자가 양치한 뒤 덜 닦인 부위가 남았는지 확인하기 어려움 (결과물 예: 양치 후 구강 점검 화면)"]},{"name":"검사·치과·재활","list":["엑스선 촬영 자세 오류로 인한 영상 반려 예방: 엑스선 촬영에서 자세가 맞지 않아 영상이 반려되는 경우가 있음 (결과물 예: 촬영 자세 사전 점검표)","외국인·난청 환자를 위한 촬영 자세 및 호흡 안내: 외국인이나 난청 환자에게 촬영 자세와 숨을 참을 시점을 전달하기 어려움 (결과물 예: 다국어 촬영 안내 화면)","방사선 촬영 전 환자·부위·좌우 확인 오류 예방: 방사선 촬영 전 환자나 촬영 부위, 좌우를 잘못 확인할 위험이 있음 (결과물 예: 촬영 전 확인 도구)","치과 재료 유효기간·재고 관리 개선: 치과 재료의 종류가 많아 유효기간과 재고를 관리하기 어려움 (결과물 예: 치과 재료 유효기간·재고 관리표)","칫솔질 교육 후 누락 부위 확인: 칫솔질 교육 후에도 치아를 구석구석 닦는지 확인하기 어려움 (결과물 예: 칫솔질 부위별 점검 화면)","환자의 운동 자세 자가 점검: 환자가 혼자 운동할 때 동작이 올바른지 스스로 확인하기 어려움 (결과물 예: 운동 자세 자가 점검 앱)","치료 기록·평가지 작성 시간 단축: 치료 기록과 평가지 작성에 시간이 걸려 환자에게 집중할 시간이 줄어듦 (결과물 예: 치료 기록·평가지 작성 도구)","음성치료 중 발성 변화 측정 및 회기별 비교: 음성치료 중 환자의 발성 변화를 즉시 수치로 보여 주기 어려움 (결과물 예: 발성 변화 비교 그래프)","실어증 환자 병원 내 의사소통 지원: 실어증 환자가 병원에서 기본적인 요구를 의료진에게 전달하기 어려움 (결과물 예: 개인별 의사소통 그림판)"]},{"name":"돌봄·복지·지역사회","list":["주간보호센터 보호자 알림장 작성 시간 단축: 주간보호센터 직원이 어르신별 보호자 알림장을 쓰는 데 시간이 걸림 (결과물 예: 음성 입력 보호자 알림장)","주간보호센터 어르신 반복 낙상 상황 파악 및 예방: 주간보호센터에서 어르신이 어떤 상황에서 반복해 넘어지는지 파악하기 어려움 (결과물 예: 센터별 낙상 예방 점검표)","삼킴장애 환자별 식사 지침 준수 지원: 삼킴장애 환자별로 권장된 식사 자세와 음식의 굳기, 한입 분량을 지키기 어려움 (결과물 예: 환자별 식사 주의사항 카드)","방문간호 기록의 중복 입력 방지: 방문간호를 마친 뒤 같은 내용을 여러 서류에 반복해서 적어야 함 (결과물 예: 방문간호 기록 작성 도구)","치매 선별검사 참여 촉진 및 진단검사 연계: 치매 선별검사 참여가 적고 이상 소견이 있어도 진단검사로 이어지지 않음 (결과물 예: 인지 건강 문답·검사 안내 도구)","발달장애 아동의 연령별 지역 지원 서비스 안내: 발달장애 아동의 보호자가 자녀의 나이에 맞는 지역 지원 서비스를 찾기 어려움 (결과물 예: 지역 지원 서비스 검색 도구)","구급차 응급 장비 위치 신속 확인: 응급 현장에 필요한 장비가 구급차의 어느 수납칸에 있는지 바로 찾기 어려움 (결과물 예: 음성 인식 장비 위치 안내판)","1인 가구 위급 상황 조기 발견: 혼자 사는 사람의 위급 상황을 뒤늦게 발견하는 경우가 있음 (결과물 예: 음성 안부 확인 도구와 대응표)","다문화가정 영유아 건강검진 누락 예방: 다문화가정 영유아의 발달 지연이 의심돼도 건강검진을 놓치는 경우가 있음 (결과물 예: 다국어 영유아 검진 안내 도구)"]},{"name":"기업·산업현장","list":["근로자 근골격계 통증 초기 파악 및 예방: 근로자의 근골격계 통증을 초기에 파악하기 어려움 (결과물 예: 근골격계 증상 기록 도구)","작업장 미끄러짐·넘어짐 사고 예방: 작업장에서 근로자가 미끄러지거나 전선과 턱에 걸려 넘어질 위험이 있음 (결과물 예: 작업장 넘어짐 위험 점검표)","응급 상황 외국인 근로자 의사소통 지원: 응급 상황에서 외국인 근로자와 의사소통이 어려움 (결과물 예: 응급 문장 그림판)","장시간 근무자의 구강 상태 점검 및 치과 상담 안내: 장시간 근무하는 근로자가 치과 진료를 받을 시간을 내기 어려움 (결과물 예: 구강 상태 확인 도구)"]}];
+
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const J=v=>Array.isArray(v)?v.join(', '):v;
+let KEY='',ME=null;try{KEY=sessionStorage.getItem('bk')||''}catch(e){}
+function setKey(k){KEY=k;ME=null;try{k?sessionStorage.setItem('bk',k):sessionStorage.removeItem('bk')}catch(e){}}
+async function call(a,q={}){q={...q,a,key:KEY};let r;
+ if(!API)r=JSON.parse(JSON.stringify(handle_(JSON.parse(JSON.stringify(q)))));
+ else{try{r=await(await fetch(API,{method:'POST',body:JSON.stringify(q)})).json()}catch(e){throw new Error('연결하지 못했습니다. 인터넷 상태를 확인하고 다시 눌러 주십시오.')}}
+ if(r.err)throw new Error(r.err);return r}
+function say(t,k='e',at){$$('.msg.live').forEach(x=>x.remove());const d=document.createElement('div');d.className='msg live '+k;d.setAttribute('role','alert');d.textContent=t;(at||$('#app')).append(d);d.scrollIntoView({block:'nearest'})}
+async function busy(b,f,at){b.disabled=true;try{await f()}catch(e){say(e.message,'e',at)}finally{b.disabled=false}}
+
+/* 접수 문항: 산업체 설문(v4)과 같은 문항 */
+const ETC='기타';
+const Q=[['어떤 문제입니까',[
+['title','s','문제를 한 줄로 적어 주십시오.',1,'예: 보호자 알림장 작성 시간 단축'],
+['prob','l','지금 현장에서 가장 해결하고 싶은 어려움 하나를 적어 주십시오.',1,'언제, 어디서, 누가, 무엇 때문에 곤란한지 두세 줄이면 됩니다. 해결 방법은 적지 않으셔도 됩니다.'],
+['kind','r','어떤 종류의 문제에 가깝습니까?',1,'',['환자·이용자의 돌봄과 안전','직원·근로자의 건강과 안전','기록·행정 등 업무 부담','교육·훈련','외국인 등과의 의사소통','물품·시설·작업환경','고객 서비스·홍보',ETC]],
+['who','c','주로 누가 겪습니까?',1,'여러 개를 고를 수 있습니다.',['환자·이용자','보호자·가족','직원·실무자','관리자','지역 주민·고객',ETC]],
+['freq','r','얼마나 자주 일어납니까?',1,'',['거의 매일','주 1회 이상','월 1회 이상','1년에 몇 번','잘 모르겠다']],
+['worry','c','그대로 두면 무엇이 가장 걱정됩니까?',1,'최대 2개를 골라 주십시오.',['사고·부상·건강 악화','시간 낭비와 업무 과중','비용 손실','서비스 품질 저하·민원','직원의 피로·이직','법·규정 위반',ETC],2],
+['tried','l','지금까지 해 본 방법과 해결되지 않은 이유를 적어 주십시오.',0]]],
+['어떻게 달라지기를 바라십니까',[
+['goal','l','무엇이 어떻게 달라지면 해결되었다고 보시겠습니까?',1,'예: 기록 시간이 30분에서 10분으로 줄어든다.'],
+['want','c','학생팀이 무엇을 만들어 드리면 도움이 되겠습니까?',1,'최대 2개를 골라 주십시오.',['원인을 밝힌 분석 보고서','업무 개선안·매뉴얼·점검표','교육·훈련 자료','간단한 앱·AI 도구 시제품','용품·기구 시제품','서비스·홍보 기획안','잘 모르겠다, 상의하고 싶다',ETC],2],
+['others','r','같은 문제를 겪는 다른 기업·기관이 더 있다고 보십니까?',1,'',['같은 업종 대부분이 겪는다','협력업체나 비슷한 기관 몇 곳이 겪는다','우리 기관만의 문제이다','잘 모르겠다']],
+['link','r','이 문제를 해결하는 데 산업체와 연계할 수 있다고 보십니까?',1,'',['우리 기관이 산업체이며 직접 참여할 수 있다','이미 협력하는 산업체가 있어 연계할 수 있다','연계할 만한 산업체가 있으나 협의가 필요하다','대학이 연결해 주면 연계할 수 있다','연계하기 어렵다','잘 모르겠다']],
+['linkorg','s','연계할 수 있는 산업체나 분야가 있으면 적어 주십시오.',0]]],
+['학생팀이 다룰 수 있습니까',[
+['open','c','학생팀에 열어 주실 수 있는 것을 골라 주십시오.',1,'여러 개를 고를 수 있습니다.',['현장 방문·관찰','담당자·이용자 면담','개인정보를 지운 데이터','매뉴얼·양식 등 자료','시설·장비 이용','결과물의 현장 시험','내부 협의가 필요하다',ETC]],
+['care','c','조심해야 할 점이 있으면 모두 골라 주십시오.',0,'',['보안·기밀','개인정보','지식재산권','현장 안전·출입 제한','윤리','법·제도',ETC]],
+['dup','r','이 문제로 다른 정부지원사업이나 대학 사업의 지원을 받고 있습니까?',1,'',['아니다','그렇다','잘 모르겠다']],
+['dupname','s','지원을 받고 있다면 사업 이름을 적어 주십시오.',0]]],
+['함께해 주시겠습니까',[
+['join','c','어떤 방법으로 함께하실 수 있습니까?',1,'참여를 확정하는 것이 아닙니다.',['문제 제시','문제를 다듬는 회의 참여','학생팀 멘토','결과 확인·평가','아직 정하기 어렵다',ETC]],
+['mou','r','대학과 1년 이상 참여 협약을 맺으실 수 있습니까?',1,'',['가능하며, 1월 초까지 서류를 준비할 수 있다','가능하지만 시간이 더 필요하다','내부 검토가 필요하다','어렵다']],
+['pub','r','문제 내용을 어디까지 공개할 수 있습니까?',1,'공개하기 전에 다시 협의합니다.',['기관명과 내용 모두 가능','기관명을 빼면 가능','협의 후 결정']],
+['org','s','기업·기관명을 적어 주십시오.',1],['area','s','소재지를 적어 주십시오.',1,'시·도, 시·군·구까지 적습니다.'],
+['biz','r','업종을 골라 주십시오.',1,'',['병원·의원','치과','요양·돌봄·복지','재활·언어·발달 관련 기관','어린이집·학교','소방·보건소·공공기관','안경·뷰티·웰니스·관광','제조업(조선·자동차·석유화학 등)','건설·물류·운수',ETC]],
+['agree','r','문제를 함께 다듬기 위해 연락드려도 되겠습니까?',1,'수집 목적: 제안하신 문제의 협의를 위한 연락 / 수집 항목: 성명, 부서·직위, 전화번호 또는 이메일 / 보유 기간: 사업 종료 시까지(선정되지 않으면 결과 확정 후 바로 파기) / 동의하지 않으셔도 접수되며, 이 경우 연락은 드리지 못합니다.',['예','아니오']],
+['cname','s','담당자 성명',0,'','',0,'agree'],['cpos','s','부서·직위',0,'','',0,'agree'],['ctel','s','전화번호 또는 이메일',0,'','',0,'agree']]]];
+const LB={};Q.forEach(g=>g[1].forEach(f=>LB[f[0]]=f[2]));
+const SHORT={prob:'현장의 어려움',kind:'종류',who:'겪는 사람',freq:'빈도',worry:'걱정되는 점',tried:'해 본 방법',goal:'바라는 상태',want:'원하는 결과물',others:'다른 기관',link:'산업체 연계',linkorg:'연계 대상',open:'제공 가능',care:'주의점',dup:'타 사업 지원',dupname:'사업명',join:'참여 방법',mou:'협약 의향',pub:'공개 범위',org:'기관',area:'소재지',biz:'업종',cname:'담당자',cpos:'부서·직위',ctel:'연락처'};
+const dl=(a,ks)=>'<dl>'+(ks||Object.keys(SHORT)).filter(k=>a[k]&&a[k].length).map(k=>`<dt>${SHORT[k]}</dt><dd>${E(J(a[k]))}</dd>`).join('')+'</dl>';
+const st=s=>`<span class="st ${E(s)}">${E(s)}</span>`;
+
+const steps=(L,n)=>`<ol class="prog">${L.map((t,i)=>`<li data-n="${i+1}" class="${i<=n?'on':''}"${i===n?' aria-current="step"':''}>${t}</li>`).join('')}</ol>`;
+/* 접수 화면 */
+let D={},PG=0,RV=null;
+const saveD=()=>{if(!RV)try{localStorage.setItem('bd',JSON.stringify({...D,cname:'',cpos:'',ctel:''}))}catch(e){}};
+function field(f){const[k,ty,t,rq,h,op,mx,dep]=f;const v=D[k],id='q_'+k,hd=dep&&D[dep]!=='예'?' hidden':'';const lab=E(t)+(rq||dep?' <span class="rq" aria-label="필수">'+(k==='cpos'?'':'*')+'</span>':' <span class="sub sm">(선택)</span>'),hp=h?`<div class="h">${E(h)}</div>`:'';
+ if(ty==='s'||ty==='l')return`<div class="f" data-k="${k}"${hd}><label for="${id}">${lab}</label>${hp}${ty==='s'?`<input type="text" id="${id}" value="${E(v)}" maxlength="${k==='title'||k==='org'?80:200}">`:`<textarea id="${id}" maxlength="2000">${E(v)}</textarea>`}</div>`;
+ const a=[].concat(v||[]),et=a.find(x=>x.startsWith(ETC+':')||x===ETC);
+ return`<fieldset class="f" data-k="${k}" data-mx="${mx||''}"${hd}><legend>${lab}</legend>${hp}<div class="ops">${op.map((o,i)=>`<label class="op"><input type="${ty==='r'?'radio':'checkbox'}" name="${id}" value="${E(o)}"${(o===ETC?et:a.includes(o))?' checked':''}><span>${E(o)}</span></label>`).join('')}</div>${op.includes(ETC)?`<input type="text" class="etc" maxlength="50" placeholder="기타 내용을 적어 주십시오" aria-label="기타 내용" value="${E(et?et.slice(ETC.length+2):'')}"${et?'':' hidden'}>`:''}</fieldset>`}
+function read(){for(const f of Q[PG][1]){const[k,ty]=f,b=$(`[data-k="${k}"]`);if(!b)continue;if(ty==='s'||ty==='l')D[k]=$('input,textarea',b).value.trim();else{const e=$('.etc',b),v=$$('input:checked',b).map(x=>x.value===ETC?ETC+': '+(e.value.trim()||'내용 없음'):x.value);D[k]=ty==='r'?v[0]||'':v}}saveD()}
+function check(){for(const f of Q[PG][1]){const[k,ty,t,rq,,,mx,dep]=f,need=rq||(dep&&D[dep]==='예'&&k!=='cpos');if(need&&!(D[k]&&D[k].length))return[k,'답하지 않은 필수 문항이 있습니다: '+t];if(mx&&D[k].length>mx)return[k,'최대 '+mx+'개까지 고를 수 있습니다: '+t]}}
+function vForm(){const g=Q[PG];
+ const ex=PG===0&&!RV?`<details class="item"><summary><b>다른 기관의 예시 문제 보기</b> <span class="sub">누르면 문제 이름이 채워집니다</span></summary>${EX.map(x=>`<h3>${E(x.name)}</h3>${x.list.map(l=>{const[a,...b]=l.split(': ');return`<div class="row" style="padding:5px 0"><button type="button" class="b w s ex" data-t="${E(a)}">고르기</button><span style="flex:1;min-width:200px"><b>${E(a)}</b><br><span class="sub sm">${E(b.join(': '))}</span></span></div>`}).join('')}`).join('')}</details>`:'';
+ $('#app').innerHTML=`<h2>${RV?'문제 내용 고치기':'현장문제 등록'}</h2><p class="sub">문제 하나당 한 번 제출합니다. 5~10분쯤 걸립니다. 환자·근로자의 개인정보와 영업비밀은 적지 말아 주십시오.</p>${steps(['문제','바라는 변화','수행 여건','참여와 기관'],PG)}${ex}<h3>${PG+1}. ${E(g[0])}</h3><form id="fm">${g[1].map(field).join('')}<input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><div class="bs" style="margin-top:26px">${PG?'<button type="button" class="b w" id="bk">이전</button>':''}<button class="b" id="nx">${PG<Q.length-1?'다음':RV?'고친 내용 제출':'제출'}</button></div></form>`;
+ const fm=$('#fm');fm.addEventListener('change',e=>{const b=e.target.closest('[data-k]');if(b&&$('.etc',b)&&e.target.type!=='text')$('.etc',b).hidden=!$$('input:checked',b).some(x=>x.value===ETC);if(b&&b.dataset.k==='agree')$$('[data-k^="c"]').filter(x=>['cname','cpos','ctel'].includes(x.dataset.k)).forEach(x=>x.hidden=e.target.value!=='예')});
+ fm.addEventListener('input',()=>read());$$('.ex').forEach(b=>b.onclick=()=>{$('#q_title').value=b.dataset.t.slice(0,80);read();$('details').open=false;$('#q_prob').focus()});
+ if($('#bk'))$('#bk').onclick=()=>{read();PG--;vForm();scrollTo(0,0)};
+ fm.onsubmit=e=>{e.preventDefault();read();const c=check();if(c){say(c[1],'e',fm);$(`[data-k="${c[0]}"]`).scrollIntoView({block:'center'});return}
+  if(PG<Q.length-1){PG++;vForm();scrollTo(0,0);return}
+  busy($('#nx'),async()=>{if(RV){await call('revise',{...RV,d:D});const r=RV;RV=null;D={};PG=0;return showStatus(r,'고친 내용을 제출했습니다.')}
+   const r=await call('submit',{d:D,hp:$('#hp').value});D={};PG=0;try{localStorage.removeItem('bd')}catch(e){}
+   $('#app').innerHTML=`<h2>접수했습니다</h2><p>아래 두 번호로 진행 상황을 확인하고 내용을 고칠 수 있습니다. <b>확인번호는 다시 보여 드릴 수 없으니 꼭 적어 두십시오.</b></p><div class="item"><dl><dt>접수번호</dt><dd class="key">${E(r.no)}</dd><dt>확인번호</dt><dd class="key">${E(r.code)}</dd></dl></div><div class="bs np" style="margin-top:16px"><button class="b" id="pr">인쇄</button><a class="b w" href="#/status">진행 상황 보기</a></div>`;$('#pr').onclick=()=>print();scrollTo(0,0)},fm)}}
+
+function vStatus(){$('#app').innerHTML=`<h2>진행 상황</h2><p class="sub">문제를 접수할 때 받은 번호를 입력해 주십시오.</p><form id="sf" style="max-width:420px"><div class="f"><label for="n">접수번호</label><input type="text" id="n" placeholder="P27-001"></div><div class="f"><label for="c">확인번호</label><input type="text" id="c" autocomplete="off"></div><div class="bs" style="margin-top:18px"><button class="b" id="go">확인</button></div></form>`;
+ $('#sf').onsubmit=e=>{e.preventDefault();const r={no:$('#n').value.trim(),code:$('#c').value.trim()};busy($('#go'),()=>showStatus(r),$('#sf'))}}
+const TXT={접수:'접수되었습니다. 사업단이 멘토를 배정합니다.',검토중:'전문가 멘토가 검토하고 있습니다.',보완:'보완할 내용이 있습니다. 아래 요청을 보고 고쳐 주십시오.',심의:'선정위원회가 심의하고 있습니다.',선정:'선정되었습니다. 사업단이 협약과 공개 범위를 협의드립니다.',제외:'이번에는 선정되지 않았습니다.'};
+async function showStatus(r,note){const p=await call('status',r);$('#app').innerHTML=`<h2>${E(p.a.title)}</h2><div class="row">${st(p.st)}<span class="sub">${E(p.no)} · ${E(p.at)} 접수 · ${p.ver}판</span></div>${p.st==='제외'?'':steps(['접수','검토·보완','심의','선정'],{접수:0,검토중:1,보완:1,심의:2,선정:3}[p.st])}<p class="lead" style="margin-top:22px">${TXT[p.st]}</p>${p.memo?`<div class="msg"><b>사업단 의견</b><br>${E(p.memo)}</div>`:''}${['접수','보완'].includes(p.st)?'<div class="bs" style="margin-top:16px"><button class="b" id="ed">내용 고치기</button></div>':''}<div class="item">${dl(p.a)}</div>`;if(note)say(note,'o');
+ if($('#ed'))$('#ed').onclick=()=>{RV=r;D=p.a;PG=0;vForm();scrollTo(0,0)}}
+
+const I={edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',find:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',list:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',star:'<path d="M12 4v16M5 8h14M5 8l-2.5 6h5zM19 8l-2.5 6h5zM8 20h8"/>',team:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3 19c0-3.5 2.6-5.5 6-5.5s6 2 6 5.5M16 14c3 0 5 1.7 5 4.5"/>',work:'<path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/>',flow:'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const HS=[['campus-dosaeng','기업과 기관이 겪는 어려움을 알려 주십시오','현장의 문제를<br>학생팀이 함께 풉니다'],['campus-panorama','학생 4~6명이 교수, 현직자와 한 팀으로','15주 동안 만드는<br>현장 맞춤 해결안'],['campus-changui','보건의료에서 배운 것을 지역 현장으로','현장에서 배우고<br>현장에 답합니다']];
+const QT=[['기업·기관',[['submit','edit','현장문제<br>등록'],['status','find','진행 상황<br>조회'],['problems','list','공개된<br>문제'],['criteria','star','심의<br>기준']]],['학생',[['student','team','참여<br>안내'],['problems','list','공개된<br>문제'],['process','flow','진행<br>절차']]],['멘토·위원',[['my','work','내 업무'],['criteria','star','심의<br>기준'],['process','flow','진행<br>절차']]]];
+const DY=[['등록','현장의 어려움을<br>그대로 적어 주십시오','edit','#0c2a5c','#3b82f6','#7db4ff',['문제 하나당 5~10분이면 등록합니다','해결 방법은 적지 않으셔도 됩니다','접수번호로 진행 상황을 확인합니다']],['검토','두 분야의 멘토가<br>문제를 함께 다듬습니다','find','#0b4f6c','#22a6b3','#6fdbe4',['현장 영역과 공학·AI 멘토가 함께 봅니다','15주 안에 풀 수 있는 크기로 정리합니다','보완할 점은 제안 기관에 알려 드립니다']],['심의','같은 기준표로<br>공정하게 채점합니다','star','#3b2a86','#8b6cf0','#bda9ff',['위원이 다섯 가지 기준으로 채점합니다','검토한 멘토와 소속 위원은 제외합니다','공개 범위는 기관과 협의해 정합니다']],['해결','학생팀이 현장과 함께<br>해결안을 만듭니다','bulb','#14532d','#5fbf6a','#93e29a',['학생 4~6명이 한 팀을 이룹니다','교수와 현직자 멘토가 함께합니다','결과는 현장에서 확인하고 평가합니다']]];
+const PCOL=['#1d4f9a,#0b2a5b','#0e7a45,#0a4f3a','#2563c9,#2f8f6b','#5b3fd6,#1d2f7a','#b85a0a,#7d2b12'];
+const pcard=(p,i)=>`<article class="pc"><div class="pa" style="background:linear-gradient(135deg,${PCOL[i%5]})"><small>${E(p.no)}</small><strong>${E(p.title)}</strong></div><div class="px"><span class="st 선정">확정</span><p>${E(p.sum)}</p><ul>${p.org?`<li><b>제안 기관</b>${E(p.org)}</li>`:''}${p.major?`<li><b>관련 전공</b>${E(p.major)}</li>`:''}</ul></div></article>`;
+const cards=L=>L.length?`<div class="cards">${L.map(pcard).join('')}</div>`:'<div class="empty">아직 공개된 문제가 없습니다.<br>심의가 끝나고 기관과 공개 범위를 협의하면 이곳에 올라옵니다.</div>';
+const crits=C=>C.map(c=>`<div class="cr"><span>${E(c.t)}</span><i><u style="width:${c.m/Math.max(...C.map(x=>x.m))*100}%"></u></i><b>${c.m}</b></div>`).join('');
+let TM=[];const stopT=()=>{TM.forEach(clearInterval);TM=[]};
+async function vHome(){const r=await call('info');
+ $('#app').innerHTML=`<section class="hero">${HS.map((h,i)=>`<div class="slide${i?'':' act'}" style="background-image:url(img/${h[0]}.jpg)"></div>`).join('')}<div class="hcopy"><p id="hp1"></p><h1 id="hh1"></h1><div class="hbar">${HS.map((_,i)=>`<i data-h="${i}"></i>`).join('')}<button type="button" id="hs" aria-label="넘김 멈추기">❚❚</button></div></div>
+ <div class="qtab"><div class="qt">${QT.map((q,i)=>`<button type="button" data-q="${i}">${q[0]}</button>`).join('')}</div><div class="qi" id="qi"></div></div>
+ <div class="vcard"><b>현장문제 접수 현황</b><ul><li><span>접수 상태</span><em>${!API?'체험용':r.open?'접수 중':'시험 운영 중'}</em></li><li><span>공개된 문제</span><em>${r.list.length}건</em></li><li><span>문의</span><em>052-270-0331</em></li></ul></div><div class="scr">Scroll<span>↓</span></div></section>
+ <section class="dyn"><div class="dw"><div class="dp" id="dp"></div><div class="db"><div class="dt" id="dt">${DY.map((d,i)=>`<button type="button" data-y="${i}">${d[0]}</button>`).join('')}</div><div id="db"></div></div></div></section>
+ <section class="sec"><div class="in"><div class="sh"><div><h2>공개된 현장문제</h2><p>심의를 거쳐 확정된 문제입니다.</p></div><a class="plus" href="#/problems" aria-label="공개된 문제 모두 보기">+</a></div>${r.list.length&&r.list.length<4?`<div class="cards few">${r.list.map(pcard).join('')}<a class="more" href="#/submit"><b>다음 문제를 기다립니다</b><span>현장에서 겪는 어려움을 알려 주십시오.</span><em>문제 등록하기 →</em></a></div>`:cards(r.list.slice(0,4))}</div></section>
+ <section class="sec bg"><div class="in two2"><div class="box"><h3>심의 기준 <a class="plus" href="#/criteria" aria-label="심의 기준 자세히 보기">+</a></h3>${crits(r.crit)}</div><div class="bn"><small>기업·기관 담당자께</small><h3>작은 불편도<br>좋은 문제가 됩니다</h3><a class="b" href="#/submit">문제 등록하기</a></div></div></section>`;
+ let h=0,on=1,y=0;const H=n=>{h=n;$$('.slide').forEach((s,i)=>s.classList.toggle('act',i===n));$('#hp1').textContent=HS[n][1];$('#hh1').innerHTML=HS[n][2];$$('.hbar i').forEach((b,i)=>{b.className='';void b.offsetWidth;b.className=i===n?'act':''})};
+ const QI=n=>{$$('.qt button').forEach((b,i)=>b.classList.toggle('act',i===n));$('#qi').innerHTML=QT[n][1].map(q=>`<a href="#/${q[0]}">${ic(q[1])}<span>${q[2]}</span></a>`).join('')};
+ const Y=n=>{y=n;const d=DY[n],S=$('.dyn');S.style.setProperty('--c1',d[3]);S.style.setProperty('--c2',d[4]);S.style.setProperty('--dc',d[5]);$$('#dt button').forEach((b,i)=>b.classList.toggle('act',i===n));$('#dp').innerHTML=`${ic(d[2])}<small>${n+1}단계</small><b>${d[0]}</b>`;$('#db').innerHTML=`<h2>${d[1]}</h2><ul>${d[6].map((t,i)=>`<li><i>0${i+1}</i>${t}</li>`).join('')}</ul>`};
+ const go=()=>{stopT();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(on)TM.push(setInterval(()=>H((h+1)%HS.length),6000));TM.push(setInterval(()=>Y((y+1)%DY.length),7000))};
+ H(0);QI(0);Y(0);go();$$('[data-h]').forEach(b=>b.onclick=()=>{H(+b.dataset.h);go()});$$('[data-q]').forEach(b=>b.onclick=()=>QI(+b.dataset.q));$$('[data-y]').forEach(b=>b.onclick=()=>{Y(+b.dataset.y);go()});
+ $('#hs').onclick=e=>{on=!on;e.target.textContent=on?'❚❚':'▶';e.target.setAttribute('aria-label',on?'넘김 멈추기':'넘김 다시 시작');$('.hbar').classList.toggle('stop',!on);if(on)H(h);go()}}
+/* 안내 화면 */
+const CTA='<div class="cta"><div><b>현장의 어려움을 알려 주십시오</b>문제 하나당 5~10분이면 등록할 수 있습니다.</div><a class="b" href="#/submit">문제 등록하기</a></div>';
+const V={about(){return`<h2>문제해결형 부트캠프란</h2><p class="lead">기업과 기관이 실제로 겪는 문제를 정규 수업으로 가져와, 학생팀이 교수, 현직자와 함께 해결안을 만드는 교육과정입니다. 2027학년도 운영을 준비하고 있으며, 세부 내용은 사업이 확정된 뒤 달라질 수 있습니다.</p><div class="flow"><div>기업·기관<b>현장문제 제안</b></div><i>→</i><div>학생팀<b>15주 문제 해결</b></div><i>→</i><div>현장<b>적용과 평가</b></div></div><h3>운영 방식</h3><div class="kg"><div><b>팀 구성</b><p>학생 4~6명이 전공을 나누어 한 팀을 이룹니다.</p></div><div><b>1학기 대학주도형</b><p>대학이 발굴한 현장문제를 정규 교과에서 다룹니다.</p></div><div><b>2학기 기업·기관주도형</b><p>기업과 기관이 낸 문제를 학생팀과 연결합니다.</p></div><div><b>멘토링</b><p>지도교수와 현직자 멘토가 팀을 함께 돕습니다.</p></div></div>${CTA}`},
+ process(){return`<h2>문제 등록부터 수료까지</h2><p class="lead">모든 신청과 확인을 이 홈페이지에서 진행합니다. 4단계부터는 차례로 열립니다.</p><ol class="lst">${[['문제 등록','기업·기관이 문제와 바라는 결과를 적습니다.',1],['검토·보완','현장과 공학·AI 멘토가 문제를 다듬습니다.',1],['선정 심의','위원이 기준표로 채점하고 순위를 정합니다.',1],['기관 협약','기관과 대학이 협약서를 확인하고 등록합니다.'],['확정·공개','협의한 범위 안에서 문제를 공개합니다.',1],['학생 신청','희망하는 문제와 지원동기를 제출합니다.'],['학생 선발','심사 결과를 확인하고 참여를 확정합니다.'],['팀 구성','4~6명으로 팀을 만들고 활동계획을 세웁니다.'],['수행·점검','일지와 산출물을 올리고 단계마다 점검받습니다.'],['평가·수료','발표와 기관 평가를 마치고 수료합니다.']].map((x,i)=>`<li><i>${i+1}</i><b>${x[0]}</b><p>${x[1]}</p><span class="st ${x[2]?'선정':'대기'}">${x[2]?'시험 운영':'준비 중'}</span></li>`).join('')}</ol>${CTA}`},
+ async criteria(){const r=await call('info');return`<h2>선정 심의 기준</h2><p class="lead">선정위원이 아래 기준으로 문제마다 100점 만점으로 채점합니다. 문제를 검토한 멘토와 제안 기관에 소속된 위원은 그 문제의 채점에서 빠집니다.</p><div class="item">${crits(r.crit)}<div class="cr"><b style="text-align:left;color:inherit">합계</b><span></span><b>${r.crit.reduce((a,c)=>a+c.m,0)}</b></div></div><h3>선정 전에 확인하는 것</h3><div class="kg"><div><b>기관 참여</b><p>기관의 참여 의사를 확인할 수 있는 서류</p></div><div><b>중복 지원</b><p>다른 정부지원사업에서 같은 지원을 받는지 여부</p></div><div><b>윤리와 개인정보</b><p>개인정보 보호와 생명윤리 심의가 필요한지 여부</p></div></div>`},
+ async problems(){const r=await call('info');return`<h2>공개된 현장문제</h2><p class="lead">심의를 거쳐 확정되고, 제안 기관과 공개 범위를 협의한 문제입니다.</p><div style="margin-top:30px">${cards(r.list)}</div>${CTA}`},
+ student(){return`<h2>학생 참여 안내</h2><p class="lead">학생 신청은 아직 받지 않습니다. 모집을 시작하면 이 화면에서 바로 신청할 수 있습니다.</p><h3>이렇게 참여합니다</h3><div class="kg"><div><b>팀으로 활동</b><p>전공이 다른 학생 4~6명이 한 팀을 이룹니다.</p></div><div><b>15주 정규 교과</b><p>한 학기 수업 안에서 문제를 풀고 학점을 받습니다.</p></div><div><b>현장과 함께</b><p>제안 기관을 만나고 현직자 멘토의 조언을 받습니다.</p></div></div><h3>신청할 때 준비할 것</h3><div class="kg"><div><b>희망 문제</b><p>공개된 문제 가운데 1~3순위를 고릅니다.</p></div><div><b>지원동기</b><p>문제에 관심을 갖게 된 까닭을 적습니다.</p></div><div><b>실습 일정</b><p>팀 구성을 위해 학기 중 실습 기간을 적습니다.</p></div></div><div class="bs" style="margin-top:34px"><a class="b" href="#/problems">공개된 문제 보기</a></div>`},
+ faq(){return`<h2>자주 묻는 질문</h2><div class="faq">${[['어떤 문제를 등록할 수 있습니까?','현장에서 반복해서 겪는 불편이나 어려움이면 됩니다. 업종과 지역의 제한은 두지 않습니다. 문제 등록 화면에서 다른 분야의 예시를 볼 수 있습니다.'],['해결 방법까지 적어야 합니까?','적지 않으셔도 됩니다. 언제, 어디서, 누가, 무엇 때문에 곤란한지 두세 줄이면 충분합니다.'],['문제를 등록하면 반드시 참여해야 합니까?','아닙니다. 등록은 참여를 확정하는 것이 아니며, 선정된 뒤 협약과 공개 범위를 다시 협의합니다.'],['기관 이름이 공개됩니까?','등록할 때 고른 공개 범위를 따르며, 공개하기 전에 다시 확인합니다.'],['등록한 내용을 고칠 수 있습니까?','접수 또는 보완 단계에서는 접수번호와 확인번호로 들어와 고칠 수 있습니다.'],['확인번호를 잊었습니다.','사업단(052-270-0331)으로 연락해 주십시오.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>`}};
+
+/* 내 업무 */
+function vLogin(){$('#app').innerHTML=`<h2>내 업무</h2><p class="sub">멘토, 위원, 사업단은 사업단에서 받은 접속 주소로 들어오시거나, 접속 열쇠를 붙여 넣어 주십시오.</p><form id="lf" style="max-width:520px"><div class="f"><label for="k">접속 열쇠</label><input type="text" id="k" autocomplete="off"></div><div class="bs" style="margin-top:18px"><button class="b" id="go">들어가기</button></div></form>`;$('#lf').onsubmit=e=>{e.preventDefault();setKey($('#k').value.trim().replace(/^.*#\/in\//,''));busy($('#go'),async()=>{try{await loadMe()}catch(x){setKey('');throw x}vMy()},$('#lf'))}}
+async function loadMe(){ME=await call('me');return ME}
+let TAB='';
+async function vMy(){if(!KEY)return vLogin();try{await loadMe()}catch(e){setKey('');vLogin();return say(e.message)}
+ const R=ME.me.roles,T=[];if(R.includes('admin'))T.push(['a','문제 관리'],['r','심의 결과'],['u','사람'],['c','기준표']);if(R.includes('mentor'))T.push(['m','문제 검토']);if(R.includes('judge'))T.push(['j','심의 채점']);if(!T.some(t=>t[0]===TAB))TAB=T[0][0];
+ $('#app').innerHTML=`<div class="row" style="margin-top:8px"><h2 style="margin:0">${E(ME.me.name)} 님의 업무</h2><button class="b w s r" id="out">나가기</button></div><p class="sub">${E(ME.me.org)} · ${E(ME.me.area)}</p><div class="tab">${T.map(t=>`<button data-t="${t[0]}" class="${t[0]===TAB?'on':''}">${t[1]}</button>`).join('')}</div><div id="pn"></div>`;
+ $('#out').onclick=()=>{setKey('');location.hash='#/'};$$('.tab button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;vMy()});
+ const f={a:pAdmin,r:pResult,u:pUsers,c:pCrit,m:pMentor,j:pJudge}[TAB];try{await f($('#pn'))}catch(e){say(e.message)}}
+const RL={def:'문제 정의(다듬은 문장)',major:'관련 전공과 필요한 역량',output:'15주 안에 만들 결과물',ai:'AI 활용 방법',risk:'안전·개인정보·윤리 확인 사항',level:'난이도',verdict:'종합 의견',memo:'그 밖의 의견'};
+const revHtml=d=>'<dl>'+Object.keys(RL).filter(k=>d[k]).map(k=>`<dt>${RL[k]}</dt><dd>${E(d[k])}</dd>`).join('')+'</dl>';
+function pMentor(p){const L=ME.reviews;p.innerHTML=L.length?L.map(x=>{const d=x.my?x.my.d:{},op=x.st==='검토중';
+ return`<div class="item"><div class="row"><h3 style="margin:0">${E(x.a.title)}</h3>${st(x.my&&x.my.done?'제출':'대기')}<span class="sub sm r">${E(x.no)} · ${E(x.st)}</span></div><details${x.my&&x.my.done?'':' open'}><summary class="sm">문제 내용</summary>${dl(x.a)}</details>${op?`<form data-n="${E(x.no)}">${Object.keys(RL).map(k=>{const id=x.no+k,rq=['def','output','level','verdict'].includes(k)?' <span class="rq">*</span>':'';
+ if(k==='level'||k==='verdict'){const o=k==='level'?['집중해결형','종합설계형','혁신탐험형']:['적합','보완 필요','부적합'];return`<div class="f"><label for="${id}">${RL[k]}${rq}</label><select id="${id}" name="${k}"><option value="">고르기</option>${o.map(v=>`<option${d[k]===v?' selected':''}>${v}</option>`).join('')}</select></div>`}
+ return`<div class="f"><label for="${id}">${RL[k]}${rq}</label><textarea id="${id}" name="${k}" maxlength="${k==='major'?300:1000}">${E(d[k])}</textarea></div>`}).join('')}<div class="bs" style="margin-top:16px"><button class="b" value="1">검토 의견 제출</button><button class="b w" value="0">임시저장</button></div></form>`:revHtml(d)}</div>`}).join(''):'<p class="msg">배정된 문제가 없습니다. 배정되면 이곳에 나타납니다.</p>';
+ $$('form',p).forEach(f=>f.onsubmit=e=>{e.preventDefault();const b=e.submitter,d=Object.fromEntries(new FormData(f));busy(b,async()=>{await call('review',{no:f.dataset.n,d,done:b.value==='1'?1:0});await vMy();say(b.value==='1'?'제출했습니다. 심의에 올라가기 전까지 고칠 수 있습니다.':'임시저장했습니다.','o',$('#pn'))},f)})}
+function pJudge(p){const L=ME.judges,C=ME.crit;p.innerHTML=L.length?L.map(x=>x.blocked?`<div class="item"><div class="row"><h3 style="margin:0">${E(x.a.title)}</h3><span class="st">심의 제외</span></div><p class="sub">${E(x.blocked)}라 채점 대상에서 자동으로 빠졌습니다.</p></div>`:
+ `<div class="item"><div class="row"><h3 style="margin:0">${E(x.a.title)}</h3>${st(x.my?'제출':'대기')}<span class="sub sm r">${E(x.no)}</span></div><details open><summary class="sm">문제 내용</summary>${dl(x.a)}</details>${x.revs.map((d,i)=>`<details><summary class="sm">검토 의견 ${i+1}: ${E(d.verdict)}</summary>${revHtml(d)}</details>`).join('')}<form data-n="${E(x.no)}"><div class="tw"><table style="min-width:0"><tr><th>기준</th><th>배점</th><th>점수</th></tr>${C.map((c,i)=>`<tr><td><label for="${x.no}s${i}">${E(c.t)}</label></td><td class="n">${c.m}</td><td style="width:110px"><input type="number" id="${x.no}s${i}" min="0" max="${c.m}" step="1" value="${x.my&&!x.my.avoid?x.my.v[i]:''}"></td></tr>`).join('')}<tr><th>합계</th><td class="n">100</td><td class="n"><b class="sum">0</b></td></tr></table></div><div class="f"><label for="${x.no}mm">의견</label><textarea id="${x.no}mm" class="mm" maxlength="1000">${E(x.my&&x.my.memo)}</textarea></div><label class="op"><input type="checkbox" class="av"${x.my&&x.my.avoid?' checked':''}><span>이해관계가 있어 이 문제의 심의를 회피합니다.</span></label><div class="bs" style="margin-top:14px"><button class="b">채점 저장</button></div></form></div>`).join(''):'<p class="msg">심의에 올라온 문제가 없습니다.</p>';
+ $$('form',p).forEach(f=>{const s=()=>$('.sum',f).textContent=$$('input[type=number]',f).reduce((n,i)=>n+(+i.value||0),0);s();f.oninput=s;f.noValidate=true;f.onsubmit=e=>{e.preventDefault();const v=$$('input[type=number]',f).map(i=>i.value===''?-1:+i.value);busy(e.submitter,async()=>{await call('score',{no:f.dataset.n,v,avoid:$('.av',f).checked?1:0,memo:$('.mm',f).value});await vMy();say('저장했습니다. 판정 전까지 고칠 수 있습니다.','o',$('#pn'))},f)}})}
+let AL=null,FL='';
+async function pAdmin(p){AL=await call('all');const L=AL.list,n=s=>L.filter(x=>x.st===s).length,SS=['접수','검토중','보완','심의','선정','제외'];
+ const todo=[];L.forEach(x=>{if(x.st==='접수')todo.push([x,'멘토를 배정해 주십시오']);if(x.st==='검토중'){const k=x.revs.filter(r=>r.done).length;todo.push([x,k>=2&&k>=x.mentors.length?'검토가 끝났습니다. 심의에 올려 주십시오':'검토 의견 '+k+'/'+x.mentors.length+'건 제출'])}if(x.st==='심의')todo.push([x,'채점 '+x.scores.length+'명 완료'])});
+ p.innerHTML=`<div class="nums">${SS.map(s=>`<div><span class="sub sm">${s}</span><b>${n(s)}</b></div>`).join('')}</div><h3>처리할 일</h3>${todo.length?`<div class="tw"><table><tr><th>번호</th><th>문제</th><th>할 일</th></tr>${todo.map(([x,t])=>`<tr><td>${E(x.no)}</td><td><a href="#" data-o="${E(x.no)}">${E(x.a.title)}</a></td><td>${E(t)}</td></tr>`).join('')}</table></div>`:'<p class="sub">처리할 일이 없습니다.</p>'}
+ <div class="row"><h3>전체 문제</h3><select id="fl" style="width:auto" aria-label="단계 고르기"><option value="">모든 단계</option>${SS.map(s=>`<option${FL===s?' selected':''}>${s}</option>`).join('')}</select><button class="b w s r" id="csv">엑셀용 파일 받기</button></div><div class="tw"><table><tr><th>번호</th><th>문제</th><th>기관</th><th>단계</th><th>평균</th></tr>${L.filter(x=>!FL||x.st===FL).map(x=>`<tr><td>${E(x.no)}</td><td><a href="#" data-o="${E(x.no)}">${E(x.a.title)}</a>${x.like.length?'<br><span class="sm rq">비슷한 문제 있음</span>':''}</td><td>${E(x.a.org)}</td><td>${st(x.st)}</td><td class="n">${x.avg==null?'':x.avg.toFixed(1)}</td></tr>`).join('')}</table></div>`;
+ $('#fl').onchange=e=>{FL=e.target.value;pAdmin(p)};$('#csv').onclick=csv;$$('[data-o]',p).forEach(a=>a.onclick=e=>{e.preventDefault();one(a.dataset.o)})}
+function csv(){const H=['번호','단계','제목','기관','평균','순위','접수일',...Object.keys(SHORT).filter(k=>!['org','cname','cpos','ctel'].includes(k))],c=v=>{v=String(v==null?'':J(v));if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+ const t='\ufeff'+[H.map(h=>SHORT[h]||h),...AL.list.map(x=>[x.no,x.st,x.a.title,x.a.org,x.avg,x.rank,x.at,...H.slice(7).map(k=>x.a[k])])].map(r=>r.map(c).join(',')).join('\r\n');
+ const u=URL.createObjectURL(new Blob([t],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='현장문제_목록.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+async function one(no,note){AL=await call('all');const x=AL.list.find(z=>z.no===no),p=$('#pn'),U=Object.fromEntries(AL.users.map(u=>[u.id,u])),ms=AL.users.filter(u=>u.on&&u.roles.includes('mentor')),NX={접수:['보완','제외'],검토중:['심의','보완','제외'],심의:['선정','보완','제외'],보완:['제외'],선정:['심의'],제외:['접수']}[x.st],NM={심의:x.st==='선정'?'심의로 되돌리기':'심의에 올리기',선정:'선정',보완:'보완 요청',제외:'제외',접수:'다시 접수'};
+ p.innerHTML=`<div class="bs np" style="margin-top:18px"><button class="b w s" id="ls">목록으로</button><button class="b w s" id="pt">인쇄·PDF 저장</button></div><div class="row" style="margin-top:14px"><h2 style="margin:0">${E(x.a.title)}</h2>${st(x.st)}</div><p class="sub">${E(x.no)} · ${E(x.at)} 접수 · ${x.ver}판${x.memo?' · 최근 사유: '+E(x.memo):''}</p>
+ ${x.like.length?`<div class="msg">비슷한 문제가 있습니다: ${x.like.map(l=>E(l.no+' '+l.t)+' ('+Math.round(l.s*100)+'%)').join(', ')}</div>`:''}${x.a.dup!=='아니다'?`<div class="msg">타 사업 지원 여부 확인 필요: ${E(x.a.dup)} ${E(x.a.dupname)}</div>`:''}
+ <div class="item">${dl(x.a)}</div>
+ ${['접수','검토중'].includes(x.st)?`<div class="item np"><h3>멘토 배정</h3><p class="sub sm">현장 영역 1명과 공학·AI 1명을 함께 고릅니다.</p>${ms.length?ms.map(u=>`<label class="op"><input type="checkbox" class="mt" value="${E(u.id)}"${x.mentors.includes(u.id)?' checked':''}><span>${E(u.name)} · ${E(u.org)} · ${E(u.area)} <span class="sub sm">(담당 ${AL.list.filter(z=>z.st==='검토중'&&z.mentors.includes(u.id)).length}건)</span></span></label>`).join('')+'<button class="b s" id="as">배정 저장</button>':'<p>등록된 멘토가 없습니다. [사람] 화면에서 먼저 등록해 주십시오.</p>'}</div>`:''}
+ ${x.revs.map(r=>`<div class="item"><div class="row"><h3 style="margin:0">검토 의견: ${E(r.name)} (${E(r.area)})</h3>${st(r.done?'제출':'대기')}</div>${revHtml(r.d)}</div>`).join('')}
+ ${x.scores.length?`<div class="item"><h3>채점 결과: 평균 ${x.avg==null?'없음':x.avg.toFixed(1)+'점'}</h3><div class="tw"><table><tr><th>위원</th>${AL.crit.map(c=>`<th>${E(c.t)}</th>`).join('')}<th>합계</th></tr>${x.scores.map(s=>`<tr><td>${E(s.name)}</td>${s.avoid?`<td colspan="${AL.crit.length+1}">회피</td>`:s.v.map(v=>`<td class="n">${v}</td>`).join('')+`<td class="n"><b>${s.v.reduce((a,b)=>a+b,0)}</b></td>`}</tr>${s.memo?`<tr><td></td><td colspan="${AL.crit.length+1}">${E(s.memo)}</td></tr>`:''}`).join('')}</table></div></div>`:''}
+ <div class="item np" id="dc"><h3>단계 바꾸기</h3>${x.st==='심의'?`<p class="sub sm">선정하려면 세 가지를 모두 확인해야 합니다.</p>${[['join','기관 참여를 증빙할 서류를 확인했습니다.'],['dup','다른 사업과 중복 지원이 없음을 확인했습니다.'],['irb','개인정보와 IRB 심의 필요 여부를 확인했습니다.']].map(c=>`<label class="op"><input type="checkbox" id="k_${c[0]}"><span>${c[1]}</span></label>`).join('')}`:''}<div class="f" style="margin-top:8px"><label for="mm">사유 또는 요청 사항</label><div class="h">보완과 제외를 고르면 제안 기관이 진행 상황 화면에서 그대로 보게 됩니다.</div><textarea id="mm" maxlength="1000"></textarea></div><div class="bs" style="margin-top:12px">${NX.map(s=>`<button class="b s ${s==='제외'?'del':s==='보완'?'w':''}" data-s="${s}">${NM[s]}</button>`).join('')}</div></div>
+ ${x.st==='선정'?`<div class="item np" id="pb"><h3>홈페이지 공개</h3><p class="sub sm">공개 범위 답변: ${E(x.a.pub)}. 기관명은 '모두 가능'으로 답한 경우에만 표시됩니다.</p><div class="f"><label for="pt1">공개할 제목</label><input type="text" id="pt1" maxlength="80" value="${E(x.show?x.show.title:x.a.title)}"></div><div class="f"><label for="ps">공개할 설명</label><textarea id="ps" maxlength="500">${E(x.show?x.show.sum:'')}</textarea></div><div class="f"><label for="pm">관련 전공</label><input type="text" id="pm" maxlength="200" value="${E(x.show?x.show.major:'')}"></div><label class="op"><input type="checkbox" id="pk"><span>제안 기관과 공개 내용을 확인했습니다.</span></label><div class="bs" style="margin-top:10px"><button class="b s" id="on">${x.show?'공개 내용 고치기':'공개하기'}</button>${x.show?'<button class="b s del" id="of">공개 중지</button>':''}</div></div>`:''}`;
+ if(note)say(note,'o');scrollTo(0,0);$('#ls').onclick=()=>vMy();$('#pt').onclick=()=>print();
+ if($('#as'))$('#as').onclick=e=>busy(e.target,async()=>{await call('assign',{no,ids:$$('.mt:checked').map(i=>i.value)});await one(no,'배정했습니다. 멘토의 업무 화면에 이 문제가 나타납니다.')});
+ $$('[data-s]').forEach(b=>b.onclick=()=>busy(b,async()=>{const chk={};['join','dup','irb'].forEach(k=>{if($('#k_'+k))chk[k]=$('#k_'+k).checked});await call('state',{no,st:b.dataset.s,memo:$('#mm').value,chk});await one(no,b.dataset.s+' 단계로 바꾸었습니다.')},$('#dc')));
+ const pub=on=>async()=>{await call('publish',{no,on,ok:$('#pk').checked,title:$('#pt1').value,sum:$('#ps').value,major:$('#pm').value});await one(no,on?'첫 화면에 공개했습니다.':'공개를 중지했습니다.')};if($('#on'))$('#on').onclick=e=>busy(e.target,pub(1),$('#pb'));if($('#of'))$('#of').onclick=e=>busy(e.target,pub(0),$('#pb'))}
+async function pResult(p){AL=await call('all');const L=AL.list.filter(x=>x.rank).sort((a,b)=>a.rank-b.rank);p.innerHTML=`<div class="row"><h3>심의 결과표</h3><button class="b w s r np" id="pt">인쇄·PDF 저장</button></div>${L.length?`<div class="tw"><table><tr><th>순위</th><th>번호</th><th>문제</th><th>기관</th><th>채점 위원</th><th>회피</th><th>평균</th><th>판정</th></tr>${L.map(x=>`<tr><td class="n">${x.rank}</td><td>${E(x.no)}</td><td>${E(x.a.title)}</td><td>${E(x.a.org)}</td><td class="n">${x.scores.filter(s=>!s.avoid).length}</td><td class="n">${x.scores.filter(s=>s.avoid).length}</td><td class="n">${x.avg.toFixed(1)}</td><td>${st(x.st)}</td></tr>`).join('')}</table></div>`:'<p class="msg">아직 채점된 문제가 없습니다.</p>'}`;$('#pt').onclick=()=>print()}
+async function pUsers(p,key){AL=await call('all');const RN={admin:'사업단',mentor:'멘토',judge:'선정위원'};
+ p.innerHTML=`${key?`<div class="msg o"><b>${E(key.n)} 님의 접속 주소입니다. 지금만 볼 수 있으니 복사해서 본인에게만 전달해 주십시오.</b><br><span style="user-select:all">${E(location.origin+location.pathname+'#/in/'+key.k)}</span></div>`:''}<h3>멘토·위원 등록</h3><form id="uf"><div class="two"><div class="f"><label for="un">성명</label><input type="text" id="un" maxlength="40"></div><div class="f"><label for="uo">소속</label><input type="text" id="uo" maxlength="80"></div><div class="f"><label for="ua">영역</label><select id="ua">${['보건','사회','정책','공학·AI','내부'].map(a=>`<option>${a}</option>`).join('')}</select></div></div><div class="row" style="margin-top:8px">${Object.keys(RN).map(r=>`<label class="op"><input type="checkbox" name="r" value="${r}"><span>${RN[r]}</span></label>`).join('')}</div><button class="b s" id="ub">등록하고 접속 주소 만들기</button></form><h3>등록된 사람</h3><div class="tw"><table><tr><th>성명</th><th>소속</th><th>영역</th><th>역할</th><th></th></tr>${AL.users.map(u=>`<tr><td>${E(u.name)}</td><td>${E(u.org)}</td><td>${E(u.area)}</td><td>${u.on?u.roles.map(r=>RN[r]).join(', '):'사용 중지'}</td><td>${u.id===ME.me.id?'':`<div class="bs"><button class="b w s" data-k="${E(u.id)}" data-n="${E(u.name)}">접속 주소 다시 만들기</button>${u.on?`<button class="b del s" data-f="${E(u.id)}">중지</button>`:''}</div>`}</td></tr>`).join('')}</table></div>`;
+ $('#uf').onsubmit=e=>{e.preventDefault();const n=$('#un').value;busy($('#ub'),async()=>{const r=await call('userAdd',{name:n,org:$('#uo').value,area:$('#ua').value,roles:$$('[name=r]:checked').map(i=>i.value)});await pUsers(p,{n,k:r.key})},$('#uf'))};
+ $$('[data-k]',p).forEach(b=>b.onclick=()=>busy(b,async()=>{const r=await call('userKey',{id:b.dataset.k});await pUsers(p,{n:b.dataset.n,k:r.key});scrollTo(0,0)}));$$('[data-f]',p).forEach(b=>b.onclick=()=>busy(b,async()=>{await call('userOff',{id:b.dataset.f});await pUsers(p)}))}
+async function pCrit(p){AL=await call('all');p.innerHTML=`<h3>문제 접수</h3><p>${AL.open?'지금 <b>실제 접수를 받고 있습니다.</b>':'지금은 <b>시험 운영</b> 중이며, 사업단만 등록할 수 있습니다.'}</p>${AL.open?'<button class="b s del" id="op">접수 닫기</button>':'<label class="op"><input type="checkbox" id="ok1"><span>학교 개인정보 담당 부서의 확인을 마쳤습니다.</span></label><button class="b s" id="op">실제 접수 열기</button>'}<h3>심의 기준표</h3><p class="sub">합계가 100점이어야 저장됩니다. 채점이 시작되면 바꿀 수 없습니다.</p>${AL.locked?'<div class="msg">채점이 시작되어 잠겨 있습니다.</div>':''}<form id="cf"><div class="tw"><table style="min-width:0"><tr><th>기준</th><th>배점</th></tr>${[...AL.crit,{t:'',m:''}].map((c,i)=>`<tr><td><input type="text" class="ct" aria-label="기준 ${i+1}" maxlength="60" value="${E(c.t)}"></td><td style="width:120px"><input type="number" class="cm" aria-label="배점 ${i+1}" min="1" max="100" value="${E(c.m)}"></td></tr>`).join('')}</table></div><button class="b s" id="cb" style="margin-top:14px"${AL.locked?' disabled':''}>기준표 저장</button></form>`;
+ $('#op').onclick=e=>busy(e.target,async()=>{if(!AL.open&&!$('#ok1').checked)throw new Error('개인정보 확인란을 먼저 표시해 주십시오.');await call('open',{on:AL.open?0:1});await pCrit(p)},p);
+ $('#cf').onsubmit=e=>{e.preventDefault();const m=$$('.cm');busy($('#cb'),async()=>{await call('crit',{crit:$$('.ct').map((t,i)=>({t:t.value,m:+m[i].value}))});await pCrit(p);say('저장했습니다.','o',p)},$('#cf'))}}
+
+const MENU=[['사업 안내','현장의 문제를 수업으로 가져와 함께 풉니다.',[['about','사업 개요','ABOUT BOOTCAMP'],['process','진행 절차','PROCESS'],['criteria','심의 기준','CRITERIA']],'campus-dosaeng'],['현장문제','문제를 등록하고 진행 상황을 확인합니다.',[['submit','현장문제 등록','PROBLEM REGISTRATION'],['status','진행 상황 조회','PROGRESS'],['problems','공개된 문제','OPEN PROBLEMS']],'campus-changui'],['학생 참여','현장문제를 풀 학생팀을 기다립니다.',[['student','참여 안내','FOR STUDENTS']],'campus-ihwa'],['고객지원','궁금한 점을 확인합니다.',[['faq','자주 묻는 질문','FREQUENTLY ASKED QUESTIONS']],'campus-dosaeng2'],['내 업무','멘토, 위원, 사업단이 사용하는 화면입니다.',[['my','내 업무','WORKSPACE']],'campus-panorama']];
+$('#nav').innerHTML=MENU.slice(0,4).map(m=>`<li><a href="#/${m[2][0][0]}">${m[0]}</a><div class="dep2"><div class="mg"><div class="mg-h"><b>${m[0]}</b><p>${m[1]}</p></div><div class="mg-c">${m[2].map(c=>`<a href="#/${c[0]}">${c[1]}</a>`).join('')}</div></div></div></li>`).join('');
+$('#smap').innerHTML='<button type="button" class="x" aria-label="닫기">×</button>'+MENU.map(m=>`<h3>${m[0]}</h3>${m[2].map(c=>`<a href="#/${c[0]}">${c[1]}</a>`).join('')}`).join('');
+$('#hm').onclick=()=>{$('#smap').hidden=false;$('#smap .x').focus()};$('#smap').onclick=e=>{if(e.target.closest('a,.x'))$('#smap').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')$('#smap').hidden=true});
+$('#up').onclick=()=>scrollTo({top:0,behavior:'smooth'});$('#sh').onclick=async()=>{const u=location.origin+location.pathname;try{if(navigator.share)await navigator.share({title:document.title,url:u});else{await navigator.clipboard.writeText(u);$('#sh').textContent='주소를 복사했습니다';setTimeout(()=>$('#sh').textContent='홈페이지 공유',2000)}}catch(e){}};
+addEventListener('scroll',()=>$('#hd').classList.toggle('on',scrollY>60),{passive:true});
+async function route(){const h=location.hash||'#/';const m=h.match(/^#\/in\/([0-9a-f]{40,})/);if(m){setKey(m[1]);TAB='';history.replaceState(null,'','#/my')}
+ const r=(m?'#/my':h).slice(2),M=MENU.find(x=>x[2].some(c=>c[0]===r)),C=M&&M[2].find(c=>c[0]===r),A=$('#app');stopT();if(document.activeElement&&document.activeElement.closest('header'))document.activeElement.blur();
+ $$('.gnb>li').forEach((l,i)=>l.classList.toggle('cur',MENU[i]===M));$('#hd').classList.toggle('sub',!!M);A.className=M?'cont':'home';A.dataset.en=C?C[2]:'';document.title=(C?C[1]+' | ':'')+'춘해보건대학교 문제해결형 부트캠프';
+ $('#vis').innerHTML=M?`<div class="svis" style="--sv:url(img/${M[3]}.jpg)"><p class="bc">HOME <b>›</b> ${M[0]}</p><h1>${C[1]}</h1><div class="snav"><select aria-label="큰 메뉴">${MENU.map(x=>`<option value="${x[2][0][0]}"${x===M?' selected':''}>${x[0]}</option>`).join('')}</select><select aria-label="작은 메뉴">${M[2].map(c=>`<option value="${c[0]}"${c===C?' selected':''}>${c[1]}</option>`).join('')}</select></div></div>`:'';$$('.snav select').forEach(x=>x.onchange=()=>location.hash='#/'+x.value);
+ A.innerHTML=M?'<p class="sub">불러오는 중입니다.</p>':'<div class="hero"></div>';scrollTo(0,0);
+ try{if(r==='submit'){RV=null;PG=0;D={};try{D=JSON.parse(localStorage.getItem('bd')||'{}')}catch(e){}const o=await call('info');vForm();if(!o.open)$('.prog').insertAdjacentHTML('beforebegin','<div class="msg">시험 운영 중입니다. 화면은 둘러보실 수 있지만 제출은 되지 않습니다. 실제 정보를 적지 말아 주십시오.</div>')}else if(r==='status')vStatus();else if(r==='my')await vMy();else if(V[r]){const t=await V[r]();if((location.hash||'#/').slice(2)===r)A.innerHTML=t}else await vHome()}catch(e){A.className='cont';A.style.paddingTop=M?'':'180px';$('#hd').classList.add('sub');A.innerHTML='<h2>불러오지 못했습니다</h2>';say(e.message)}}
+if(!API){$('#demo').className='demo';document.body.style.setProperty('--db','46px');$('#demo').innerHTML='<div class="d"><b>체험용 가상 자료</b><button data-d="admin">사업단으로 보기</button><button data-d="mentor">멘토로 보기</button><button data-d="judge">위원으로 보기</button><button data-d="org">제안 기관으로 보기</button><span>새로고침하면 처음으로 돌아갑니다.</span></div>';
+ $$('[data-d]').forEach(b=>b.onclick=async()=>{TAB='';if(b.dataset.d==='org'){setKey('');if(location.hash!=='#/status')history.replaceState(null,'','#/status');await route();$('#n').value=DEMO.no;$('#c').value=DEMO.code;$('#go').click()}else{setKey(DEMO[b.dataset.d]);history.replaceState(null,'','#/my');route()}});setKey('')}
+addEventListener('hashchange',route);route();
+</script></body></html>
