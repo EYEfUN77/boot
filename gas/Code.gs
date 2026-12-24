@@ -741,6 +741,14 @@ function checkFlow() {
 }
 // 편집기에서 실행: 외부 접수를 엶
 function startIntake() { open_({ on: 1 }, { name: '부트캠프사업단 관리자' }); console.log('외부 접수: ' + (isOpen_() ? '열림' : '닫힘')); }
+// 편집기에서 실행: 접수를 연 뒤 홈페이지에서 직접 제출해 본 점검 자료만 지움. 기관명(소속)이 PROBE 와 똑같은 자료만 대상
+const PROBE = '접수점검용(자동)';
+function checkClean() {
+  const mark = (t, own) => rows_(t).filter(r => own(r.d) === PROBE).forEach(r => { r.d.vt = 1; sh_(t).getRange(r.row, 5, 1, 1).setValues([[JSON.stringify(r.d)]]); });
+  mark(TB.P, d => d.a.org); mark(TB.N, d => d.a.org); mark(TB.F, d => d.org); SpreadsheetApp.flush();
+  const n = wipe_(1, { name: '점검' }).n, lg = sh_(TB.L).getDataRange().getValues(); delRows_(TB.L, r => /^점검/.test(String(lg[r.row - 1][2])) || String(lg[r.row - 1][4]).indexOf(PROBE) >= 0 || String(lg[r.row - 1][1]).indexOf(PROBE) >= 0);
+  console.log('지운 점검 자료 ' + n + '건, 외부 접수: ' + (isOpen_() ? '열림' : '닫힘') + ', 남은 접수: 문제 ' + rows_(TB.P).filter(r => !r.d.vt).length + '건, 멘토 ' + rows_(TB.N).length + '건, 서류 ' + rows_(TB.F).length + '건');
+}
 // 편집기에서 바로 실행하는 단추용
 function loadSample() { console.log(JSON.stringify(sampleAdd_({}, { name: '부트캠프사업단 관리자' }))); }
 
