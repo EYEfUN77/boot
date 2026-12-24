@@ -28,13 +28,13 @@ function doPost(e) {
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function fail_(m) { const e = new Error(m); e.user = 1; throw e; }
 
-const PUBLIC = { info: info_, submit: submit_, status: status_, revise: revise_, agUp: agUp_, apply: apply_, sstatus: sstatus_, sconfirm: sconfirm_, work: work_, orgEval: orgEval_, upload: upload_, file: file_, mapply: mapply_, mstatus: mstatus_, mcancel: mcancel_, mkey: mkey_, login: login_, sigNew: sigNew_, sigPut: sigPut_, sigGet: sigGet_, after: after_, ask: ask_, askSee: askSee_, survey: survey_ };
+const PUBLIC = { info: info_, submit: submit_, status: status_, revise: revise_, agUp: agUp_, apply: apply_, sstatus: sstatus_, sconfirm: sconfirm_, work: work_, orgEval: orgEval_, upload: upload_, file: file_, mapply: mapply_, mstatus: mstatus_, mcancel: mcancel_, mkey: mkey_, login: login_, sigNew: sigNew_, sigPut: sigPut_, sigGet: sigGet_, after: after_, ask: ask_, askSee: askSee_, survey: survey_, pinSet: pinSet_ };
 const AUTHED = { me: ['', me_], review: ['mentor', review_], score: ['judge', score_], all: ['admin', all_], assign: ['admin', assign_], state: ['admin', state_],
   publish: ['admin', publish_], userAdd: ['admin', userAdd_], userKey: ['admin', userKey_], userOff: ['admin', userOff_], crit: ['admin', crit_], open: ['admin', open_],
   agLink: ['admin', agLink_], fileDel: ['admin', fileDel_], agDone: ['admin', agDone_], rec: ['admin', rec_], sall: ['admin', sall_], evalS: ['picker', evalS_], decide: ['admin', decide_], announce: ['admin', announce_], paper: ['admin', paper_], propose: ['admin', propose_], teamSave: ['admin', teamSave_], probX: ['admin', probX_],
   check: ['', check_], pev: ['prof', pev_], expSet: ['admin', expSet_], finish: ['admin', finish_], drop: ['admin', drop_], sampleAdd: ['admin', sampleAdd_], sampleDel: ['admin', sampleDel_], fileOk: ['admin', fileOk_], codeSet: ['admin', codeSet_], mall: ['admin', mall_], mset: ['admin', mset_],
-  oath: ['', oath_], wset: ['', wset_], coach: ['', coach_], ops: ['admin', ops_], note: ['admin', note_], askSet: ['admin', askSet_], resPub: ['admin', resPub_], oall: ['admin', oall_] };
-const WRITES = ['submit', 'revise', 'review', 'score', 'assign', 'state', 'publish', 'userAdd', 'userKey', 'userOff', 'crit', 'open', 'agUp', 'agLink', 'fileDel', 'apply', 'sconfirm', 'agDone', 'rec', 'evalS', 'decide', 'announce', 'paper', 'teamSave', 'probX', 'work', 'orgEval', 'check', 'pev', 'expSet', 'finish', 'drop', 'sampleAdd', 'sampleDel', 'upload', 'fileOk', 'mapply', 'mcancel', 'mkey', 'mset', 'login', 'codeSet', 'after', 'ask', 'survey', 'oath', 'wset', 'coach', 'ops', 'note', 'askSet', 'resPub'];
+  oath: ['', oath_], wset: ['', wset_], coach: ['', coach_], ops: ['admin', ops_], note: ['admin', note_], askSet: ['admin', askSet_], resPub: ['admin', resPub_], oall: ['admin', oall_], pinReset: ['admin', pinReset_] };
+const WRITES = ['submit', 'revise', 'review', 'score', 'assign', 'state', 'publish', 'userAdd', 'userKey', 'userOff', 'crit', 'open', 'agUp', 'agLink', 'fileDel', 'apply', 'sconfirm', 'agDone', 'rec', 'evalS', 'decide', 'announce', 'paper', 'teamSave', 'probX', 'work', 'orgEval', 'check', 'pev', 'expSet', 'finish', 'drop', 'sampleAdd', 'sampleDel', 'upload', 'fileOk', 'mapply', 'mcancel', 'mkey', 'mset', 'login', 'codeSet', 'after', 'ask', 'survey', 'oath', 'wset', 'coach', 'ops', 'note', 'askSet', 'resPub', 'pinSet', 'pinReset'];
 
 function handle_(q) {
   let lock = null;
@@ -164,10 +164,35 @@ function submit_(q) {
   putP_({ no: no, st: '접수', a: a, ch: hash_(code), at: now_(), mentors: [], ver: 1, memo: '', vt: vtNew_(), sg: sig ? sigSave_(sig, no, a.cname, vtNew_()) : '' });
   log_('제안 기관', '문제 접수', no); return { no: no, code: code };
 }
+// 확인번호: 같은 번호로 5번 틀리거나 같은 확인번호를 여러 번호에 5번 넣어 틀리면 10분 동안 막음
+const PINT = { P: 'P', S: 'T', M: 'N', Q: 'H' };
+function pin_(t, q, what) {
+  const c = CacheService.getScriptCache(), no = s_(q.no, 20).toUpperCase(), v = s_(q.code, 20).toUpperCase(), ks = ['pn' + no, 'pc' + hash_(v).slice(0, 24)], n = ks.map(k => Number(c.get(k) || 0));
+  if (n.some(x => x >= 5)) fail_('번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 시도해 주십시오.');
+  const f = find_(t, no); if (f && [v, v.replace(/[\s-]/g, '')].some(x => f.d.ch === hash_((f.d.cs || '') + x))) { if (n[0]) c.put(ks[0], '0', 600); return f.d; }
+  ks.forEach((k, i) => c.put(k, String(n[i] + 1), 600)); fail_(what + ' 또는 확인번호가 맞지 않습니다.' + (no.charAt(0) === 'S' ? ' 확인번호를 바꾸지 않았다면 학번을 입력해 주십시오.' : ''));
+}
+function pinPut_(d, v, first) { d.cs = rand_(); d.ch = hash_(d.cs + String(v).toUpperCase()); if (first) d.first = 1; else delete d.first; return d; }
+function pinSave_(k, d) { if (k === 'P') putP_(d); else if (k === 'S') putT_(d); else if (k === 'M') putM_(d); else put_(TB.H, d.no, d.title, d.st, d); }
+function pinSet_(q) {
+  const no = s_(q.no, 20).toUpperCase(), k = no.charAt(0), v = s_(q.pin, 40).toUpperCase(); if (!PINT[k]) fail_('번호를 확인해 주십시오.');
+  const d = pin_(TB[PINT[k]], q, k === 'P' ? '접수번호' : k === 'Q' ? '문의번호' : '신청번호'), tel = String(d.a && (d.a.tel || d.a.ctel) || '').replace(/\D/g, '');
+  if (d.first) { // 학번은 남도 알 수 있어, 처음 바꿀 때는 신청서의 전화번호로 본인인지 확인함
+    const c = CacheService.getScriptCache(), ck = 'pt' + no, n = Number(c.get(ck) || 0); if (n >= 5) fail_('전화번호를 여러 번 틀려 잠시 막혔습니다. 10분 뒤 다시 시도해 주십시오.');
+    if (tel.length < 9 || s_(q.tel, 10) !== tel.slice(-4)) { c.put(ck, String(n + 1), 600); fail_('신청서에 적은 휴대전화 끝 네 자리와 다릅니다. 번호를 잘못 적었다면 부트캠프사업단(052-270-0331)으로 연락해 주십시오.'); }
+  }
+  if (!/^[0-9A-Z]{6,20}$/.test(v)) fail_('새 확인번호는 영문이나 숫자로 6자 이상 20자까지 정해 주십시오.');
+  if ((d.a && d.a.sid && v === d.a.sid.toUpperCase()) || (tel && v.length >= 6 && tel.indexOf(v) >= 0) || /^(.)\1*$/.test(v) || '01234567890123456789'.indexOf(v) >= 0 || v === s_(q.code, 20).toUpperCase()) fail_('학번, 전화번호, 이어지는 숫자, 지금 쓰는 번호는 쓸 수 없습니다. 다른 번호로 정해 주십시오.');
+  pinPut_(d, v, 0); pinSave_(k, d); log_({ P: '제안 기관', S: '학생', M: '멘토 신청자', Q: '문의자' }[k], '확인번호 변경', no); return {};
+}
+// 관리자: 학생은 학번으로 되돌리고, 학번이 없는 쪽은 새 번호를 만들어 한 번 보여 줌
+function pinReset_(q, me) {
+  const no = s_(q.no, 20).toUpperCase(), k = no.charAt(0), f = PINT[k] && find_(TB[PINT[k]], no); if (!f) fail_('신청서를 찾지 못했습니다.');
+  const v = k === 'S' ? f.d.a.sid : rand_().slice(0, 12).toUpperCase(); pinPut_(f.d, v, k === 'S'); pinSave_(k, f.d);
+  const c = CacheService.getScriptCache(); ['pn', 'pt'].forEach(x => c.put(x + no, '0', 600)); log_(me.name, '확인번호 되돌리기', no); return { code: k === 'S' ? '' : v };
+}
 function own_(q) {
-  const f = find_(TB.P, s_(q.no, 20).toUpperCase());
-  if (!f || f.d.ch !== hash_(s_(q.code, 20).toUpperCase())) fail_('접수번호 또는 확인번호가 맞지 않습니다.');
-  return f.d;
+  return pin_(TB.P, q, '접수번호');
 }
 function status_(q) { const p = own_(q); return { no: p.no, st: p.st, at: p.at, ver: p.ver, memo: p.st === '보완' || p.st === '제외' ? p.memo : '', a: p.a, sg: p.sg ? 1 : 0, ag: agOrg_(p), teams: orgTeams_(p), files: files_(p.no).filter(f => f.kind !== 'sign').map(fpub_) }; }
 function orgTeams_(p) { const gs = rows_(TB.G).map(r => r.d).filter(g => g.pno === p.no && g.st !== '작성'); if (!gs.length) return []; const x = ctx_(); return gs.map(g => { const v = tview_(g, x), s6 = v.stages[5].my; return { id: v.id, st: v.st, dir: v.dir, n: v.mem.length, prof: v.prof, stages: v.stages.map(s => ({ t: s.t, w: s.w, st: s.my ? s.my.st : '' })), res: s6 ? { text: s6.text, link: s6.link } : null, org: v.org }; }); }
@@ -227,7 +252,7 @@ function all_() {
   const ps = rows_(TB.P).map(r => r.d), revs = rows_(TB.R).map(r => r.d), sc = rows_(TB.S).map(r => r.d);
   const g = ps.map(p => grams_(p.a.title + p.a.prob));
   const list = ps.map((p, i) => {
-    const s = sc.filter(x => x.no === p.no), t = s.filter(x => !x.avoid).map(x => x.v.reduce((n, y) => n + y, 0)), o = Object.assign({}, p); delete o.ch;
+    const s = sc.filter(x => x.no === p.no), t = s.filter(x => !x.avoid).map(x => x.v.reduce((n, y) => n + y, 0)), o = Object.assign({}, p); delete o.ch; delete o.cs;
     o.revs = revs.filter(r => r.no === p.no); o.scores = s; o.avg = t.length ? Math.round(t.reduce((n, x) => n + x, 0) / t.length * 10) / 10 : null;
     o.like = ps.map((z, k) => ({ no: z.no, t: z.a.title, s: k === i ? 0 : sim_(g[i], g[k]) })).filter(z => z.s >= 0.25).sort((a, b) => b.s - a.s).slice(0, 3);
     return o;
@@ -364,14 +389,17 @@ function apply_(q) {
   const a = sform_(q.d, rec), all = rows_(TB.T);
   if (all.some(r => r.d.year === rec.year && r.d.a.sid === a.sid && ['취소', '포기', '미선발'].indexOf(r.d.st) < 0)) fail_('이미 신청한 학번입니다. 학생 1인은 한 해에 한 팀에만 참여할 수 있습니다.');
   const sig = sigChk_(q.sig); c.put('sap', String(n + 1), 3600);
-  const code = rand_().slice(0, 12).toUpperCase(), id = 'S27-' + String(all.reduce((m, r) => Math.max(m, Number(r.id.split('-')[1]) || 0), 0) + 1).padStart(3, '0');
-  putT_({ id: id, year: rec.year, term: rec.term, st: '접수', a: a, ch: hash_(code), at: now_(), res: '', paper: 0, vt: vtNew_(), sg: sigSave_(sig, id, a.name, vtNew_()) });
-  log_('학생', '참여 신청', id); return { no: id, code: code };
+  const id = 'S27-' + String(all.reduce((m, r) => Math.max(m, Number(r.id.split('-')[1]) || 0), 0) + 1).padStart(3, '0');
+  putT_(pinPut_({ id: id, year: rec.year, term: rec.term, st: '접수', a: a, at: now_(), res: '', paper: 0, vt: vtNew_(), sg: sigSave_(sig, id, a.name, vtNew_()) }, a.sid, 1));
+  log_('학생', '참여 신청', id); return { no: id, code: a.sid };
 }
-function sown_(q) { const f = find_(TB.T, s_(q.no, 20).toUpperCase()); if (!f || f.d.ch !== hash_(s_(q.code, 20).toUpperCase())) fail_('신청번호 또는 확인번호가 맞지 않습니다.'); return f.d; }
+// 처음 확인번호(학번)를 바꾸기 전에는 결과만 볼 수 있음
+function sown_(q, view) { const t = pin_(TB.T, q, '신청번호'); if (t.first && !view) fail_('먼저 확인번호를 바꿔 주십시오. 신청 결과 화면에서 바꿀 수 있습니다.'); return t; }
 function titles_() { const o = {}; rows_(TB.P).forEach(r => { o[r.id] = r.d.show ? r.d.show.title : r.d.a.title; }); return o; }
 function sstatus_(q) {
-  const t = sown_(q), T = titles_(), g = rows_(TB.G).map(r => r.d).filter(x => x.st !== '작성' && x.mem.indexOf(t.id) >= 0)[0]; let team = null;
+  const t = sown_(q, 1), T = titles_();
+  if (t.first) return { no: t.id, st: t.st, at: t.at, term: t.term, paper: t.paper, first: 1, a: { name: t.a.name, dept: t.a.dept, year: t.a.year, wish: t.a.wish.map(n => T[n] || n) }, team: null, fin: null, after: null };
+  const g = rows_(TB.G).map(r => r.d).filter(x => x.st !== '작성' && x.mem.indexOf(t.id) >= 0)[0]; let team = null;
   if (g) { const x = ctx_(); team = tview_(g, x); team.refl = (x.W.filter(w => w.key === g.id + ':r:' + t.id)[0] || {}).text || ''; team.myPeer = x.W.filter(w => w.team === g.id && w.kind === 'peer' && w.by === t.id).map(w => w.round); delete team.pev; delete team.peer; delete team.care; delete team.mreps; team.exp = EXP; const ag = getA_(g.pno); team.orgName = ag ? ag.org : ''; }
   const a = Object.assign({}, t.a, { wish: t.a.wish.map(n => T[n] || n) });
   return { no: t.id, st: t.st, at: t.at, term: t.term, paper: t.paper, a: a, team: team, fin: t.fin || null, after: t.after || null };
@@ -392,7 +420,7 @@ function evalS_(q, u) {
 }
 function sall_() {
   const ev = rows_(TB.E).map(r => r.d), T = titles_(), gs = rows_(TB.G).map(r => r.d);
-  const list = rows_(TB.T).map(r => { const o = Object.assign({}, r.d); delete o.ch; o.ev = ev.filter(e => e.id === o.id); const t = o.ev.filter(e => !e.avoid).map(e => e.v.reduce((n, x) => n + x, 0)); o.avg = t.length ? Math.round(t.reduce((n, x) => n + x, 0) / t.length * 10) / 10 : null; const g = gs.filter(x => x.mem.indexOf(o.id) >= 0)[0]; o.team = g ? g.id : ''; return o; });
+  const list = rows_(TB.T).map(r => { const o = Object.assign({}, r.d); delete o.ch; delete o.cs; o.ev = ev.filter(e => e.id === o.id); const t = o.ev.filter(e => !e.avoid).map(e => e.v.reduce((n, x) => n + x, 0)); o.avg = t.length ? Math.round(t.reduce((n, x) => n + x, 0) / t.length * 10) / 10 : null; const g = gs.filter(x => x.mem.indexOf(o.id) >= 0)[0]; o.team = g ? g.id : ''; return o; });
   const rec = getRec_(), ready = rows_(TB.A).filter(r => r.d.st === '등록').map(r => r.id).filter(n => rows_(TB.P).some(p => p.id === n && p.d.st === '선정' && p.d.show));
   const x = ctx_();
   return { list: list, teams: gs.map(g => Object.assign(tview_(g, x), { profId: g.prof, mentorId: g.mentor, lead: g.lead })), pcrit: PCRIT, users: users_().map(pubU_), rec: rec, recNow: recOpen_(rec), ready: ready, titles: T, scrit: scrit_(rec.term), depts: DEPTS };
@@ -668,12 +696,12 @@ function mapply_(q) {
   putM_({ no: no, st: '접수', a: a, ch: hash_(code), at: now_(), memo: '', uid: '', vt: vtNew_(), sg: sigSave_(sig, no, a.name, vtNew_()) }); log_('멘토 신청자', '멘토 신청', no); return { no: no, code: code };
 }
 function putM_(m) { put_(TB.N, m.no, m.a.name + ' / ' + m.a.org, m.st, m); }
-function mown_(q) { const f = find_(TB.N, s_(q.no, 20).toUpperCase()); if (!f || f.d.ch !== hash_(s_(q.code, 20).toUpperCase())) fail_('신청번호 또는 확인번호가 맞지 않습니다.'); return f.d; }
+function mown_(q) { return pin_(TB.N, q, '신청번호'); }
 function mstatus_(q) { const m = mown_(q), T = titles_(); return { no: m.no, st: m.st, at: m.at, memo: m.st === '접수' ? '' : m.memo, a: Object.assign({}, m.a, { wish: m.a.wish.map(n => T[n] || n) }), files: files_(m.no).filter(f => f.kind !== 'sign').map(fpub_) }; }
 function mcancel_(q) { const m = mown_(q); if (m.st !== '접수') fail_('심사 중인 신청만 취소할 수 있습니다.'); m.st = '취소'; putM_(m); log_('멘토 신청자', '멘토 신청 취소', m.no); return {}; }
 // 승인된 신청자가 본인의 접속 주소를 직접 만듦. 다시 만들면 이전 주소는 쓸 수 없음
 function mkey_(q) { const m = mown_(q); if (m.st !== '승인') fail_('승인된 뒤에 만들 수 있습니다.'); const u = getU_(m.uid); if (!u.on || u.apply !== m.no) fail_('사용이 중지되었습니다. 부트캠프사업단에 문의해 주십시오.'); const key = rand_(); u.h = hash_(key); putU_(u); log_(u.name, '접속 주소 만들기', m.no); return { key: key }; }
-function mall_() { const T = titles_(); return { list: rows_(TB.N).map(r => { const o = Object.assign({}, r.d, { a: Object.assign({}, r.d.a, { wish: r.d.a.wish.map(n => T[n] || n) }), files: files_(r.d.no).filter(f => f.kind !== 'sign').map(fpub_) }); delete o.ch; return o; }) }; }
+function mall_() { const T = titles_(); return { list: rows_(TB.N).map(r => { const o = Object.assign({}, r.d, { a: Object.assign({}, r.d.a, { wish: r.d.a.wish.map(n => T[n] || n) }), files: files_(r.d.no).filter(f => f.kind !== 'sign').map(fpub_) }); delete o.ch; delete o.cs; return o; }) }; }
 function mset_(q, me) {
   const f = find_(TB.N, String(q.no)); if (!f) fail_('신청서를 찾지 못했습니다.'); const m = f.d, memo = s_(q.memo, 500); if (m.st !== '접수') fail_('이미 처리한 신청입니다.');
   if (!q.ok) { if (!memo) fail_('신청자에게 보일 사유를 적어 주십시오.'); m.st = '미승인'; m.memo = memo; putM_(m); log_(me.name, '멘토 미승인', m.no); return {}; }
@@ -795,7 +823,7 @@ function ask_(q) {
   const c = CacheService.getScriptCache(), n = Number(c.get('ask') || 0); if (n >= 60) fail_('문의가 몰려 있습니다. 잠시 뒤 다시 보내 주십시오.'); c.put('ask', String(n + 1), 3600);
   const code = rand_().slice(0, 12).toUpperCase(), no = 'Q27-' + String(rows_(TB.H).reduce((m, r) => Math.max(m, Number(r.id.split('-')[1]) || 0), 0) + 1).padStart(3, '0'); put_(TB.H, no, title, '접수', { no: no, st: '접수', kind: kind, title: title, text: text, ch: hash_(code), at: now_(), reply: '', vt: vtNew_() }); return { no: no, code: code };
 }
-function askSee_(q) { const f = find_(TB.H, s_(q.no, 20).toUpperCase()); if (!f || f.d.ch !== hash_(s_(q.code, 20).toUpperCase())) fail_('문의번호 또는 확인번호가 맞지 않습니다.'); const o = Object.assign({}, f.d); delete o.ch; delete o.vt; return { ask: o }; }
+function askSee_(q) { const o = Object.assign({}, pin_(TB.H, q, '문의번호')); delete o.ch; delete o.cs; delete o.vt; return { ask: o }; }
 function askSet_(q, me) { const f = find_(TB.H, String(q.no)), r = s_(q.reply, 3000); if (!f) fail_('문의를 찾지 못했습니다.'); if (!r) fail_('답변을 적어 주십시오.'); f.d.reply = r; f.d.rat = now_(); f.d.st = '답변'; put_(TB.H, f.id, f.d.title, '답변', f.d); log_(me.name, '문의 답변', f.id); return {}; }
 const SVQ = { S: ['문제를 해결하는 데 필요한 것을 배웠다', '지도교수와 멘토의 조언이 도움이 되었다', '활동비와 시설 지원이 알맞았다', '홈페이지에서 신청하고 기록하기 쉬웠다', '다른 학생에게 권하고 싶다'], P: ['학생팀이 문제를 잘 이해했다', '결과물이 현장에 도움이 된다', '진행 상황을 알기 쉬웠다', '홈페이지를 쓰기 쉬웠다', '다음에도 참여하고 싶다'], U: ['맡은 역할과 기준이 분명했다', '학생팀이 조언을 잘 반영했다', '활동 시간과 횟수가 알맞았다', '홈페이지를 쓰기 쉬웠다', '다음에도 참여하고 싶다'] };
 // 누가 냈는지는 남기지 않고 같은 사람이 다시 내면 새 답으로 바꿈
@@ -811,7 +839,7 @@ function resPub_(q, me) {
 }
 function oall_() {
   const V = rows_(TB.V).map(r => r.d), sv = {}; Object.keys(SVQ).forEach(c => { const L = V.filter(v => v.c === c); sv[c] = { n: L.length, q: SVQ[c].map((t, i) => ({ t: t, a: L.length ? Math.round(L.reduce((n, v) => n + v.v[i], 0) / L.length * 10) / 10 : null })), memo: L.map(v => v.memo).filter(String) }; });
-  return { ops: getOps_(), notes: notes_(), asks: rows_(TB.H).map(r => { const o = Object.assign({}, r.d); delete o.ch; return o; }), sv: sv, exp: EXP };
+  return { ops: getOps_(), notes: notes_(), asks: rows_(TB.H).map(r => { const o = Object.assign({}, r.d); delete o.ch; delete o.cs; return o; }), sv: sv, exp: EXP };
 }
 function notes_() { return rows_(TB.B).map(r => r.d).sort((a, b) => a.id < b.id ? 1 : -1); }
 function results_() { const S = {}; const gs = rows_(TB.G).map(r => r.d).filter(g => g.pub); if (!gs.length) return []; rows_(TB.T).forEach(r => S[r.id] = r.d.a.dept); return gs.map(g => ({ id: g.id, term: g.term, title: g.pub.title, sum: g.pub.sum, out: g.pub.out, dept: g.mem.map(m => S[m]).filter((x, i, a) => x && a.indexOf(x) === i) })); }
@@ -906,7 +934,10 @@ function checkFlow() {
     if (k('제출 파일 열기', 'file', { id: fs[0].id }).data !== pdf) throw new Error('내용이 다름'); bad('외부의 파일 열람 차단', { a: 'file', id: fs[0].id }); bad('멘토의 서류 열람 차단', { a: 'file', id: fs[0].id, key: m1.key });
     fs.forEach(f => { k('문제와 연결', 'agLink', { id: f.id, no: s.no }); k('서류 확인', 'fileOk', { id: f.id, ok: 1 }); }); k('협약 등록', 'agDone', { no: s.no, day: '2027-02-01' }); k('중앙검증 기록', 'probX', { no: s.no, ext: 0, cv: CV[3], cvd: '2027-02-01' }); k('문제 공개', 'publish', { no: s.no, on: 1, ok: 1, title: '점검', sum: '점검', major: '간호학과' });
     if (getRec_().nos.indexOf(s.no) < 0 || !recOpen_(getRec_())) k('학생 모집 설정', 'rec', { on: 1, term: rec0.term, from: '2026-01-01', to: '2099-12-31', nos: recNos_(rec0).concat(s.no) });
-    const S = [1, 2, 3, 4].map(i => k('학생 신청', 'apply', { d: { name: '점검' + i, sid: 'CHECK' + i, dept: '간호학과', year: '2학년', tel: '점검', wish: [s.no], why: '점검', plan: '점검', exp: '점검', coop: '점검', role: ['점검'], ai: '점검', time: ['월 저녁'], once: '예', ug: '예', pi: '예', pv: '예' }, sig: SG }));
+    const S = [1, 2, 3, 4].map(i => k('학생 신청', 'apply', { d: { name: '점검' + i, sid: 'CHECK' + i, dept: '간호학과', year: '2학년', tel: '000-0000-0000', wish: [s.no], why: '점검', plan: '점검', exp: '점검', coop: '점검', role: ['점검'], ai: '점검', time: ['월 저녁'], once: '예', ug: '예', pi: '예', pv: '예' }, sig: SG }));
+    bad('처음 번호로 신청 취소 차단', { a: 'sconfirm', no: S[0].no, code: S[0].code, act: 'cancel' }); bad('전화번호가 다른 확인번호 변경 차단', { a: 'pinSet', no: S[0].no, code: S[0].code, pin: 'CHKPIN0', tel: '9999' });
+    S.forEach((t, i) => { h('확인번호 변경', { a: 'pinSet', no: t.no, code: t.code, pin: 'CHKPIN' + i, tel: '0000' }); t.code = 'CHKPIN' + i; });
+    k('확인번호 되돌리기', 'pinReset', { no: S[3].no }); h('확인번호 다시 변경', { a: 'pinSet', no: S[3].no, code: 'CHECK4', pin: 'CHKPIN3', tel: '0000' });
     S.forEach(t => h('학생 심사', { a: 'evalS', key: p1.key, id: t.no, v: [1, 1, 1, 1] })); k('선발', 'decide', { set: S.map(t => ({ id: t.no, res: '선발' })) }); k('발표', 'announce', { ok: 1 });
     S.forEach(t => { h('참여 확정', { a: 'sconfirm', no: t.no, code: t.code, act: 'yes' }); k('동의서 확인', 'paper', { id: t.no, on: 1 }); });
     const g = k('팀 확정', 'teamSave', { pno: s.no, mem: S.map(t => t.no), lead: S[0].no, prof: pf.id, mentor: m2.id, dir: '점검', fix: 1 }), c0 = { no: S[0].no, code: S[0].code }, sf = up('팀 자료 제출', c0, 'stage'), wk = (n, o) => h(n, Object.assign({ a: 'work' }, o, c0));
