@@ -28,12 +28,12 @@ function doPost(e) {
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function fail_(m) { const e = new Error(m); e.user = 1; throw e; }
 
-const PUBLIC = { info: info_, submit: submit_, status: status_, revise: revise_, agReply: agReply_, apply: apply_, sstatus: sstatus_, sconfirm: sconfirm_, work: work_, orgEval: orgEval_, upload: upload_, file: file_, mapply: mapply_, mstatus: mstatus_, mcancel: mcancel_, mkey: mkey_, login: login_ };
+const PUBLIC = { info: info_, submit: submit_, status: status_, revise: revise_, agUp: agUp_, apply: apply_, sstatus: sstatus_, sconfirm: sconfirm_, work: work_, orgEval: orgEval_, upload: upload_, file: file_, mapply: mapply_, mstatus: mstatus_, mcancel: mcancel_, mkey: mkey_, login: login_ };
 const AUTHED = { me: ['', me_], review: ['mentor', review_], score: ['judge', score_], all: ['admin', all_], assign: ['admin', assign_], state: ['admin', state_],
   publish: ['admin', publish_], userAdd: ['admin', userAdd_], userKey: ['admin', userKey_], userOff: ['admin', userOff_], crit: ['admin', crit_], open: ['admin', open_],
-  agSave: ['admin', agSave_], agDone: ['admin', agDone_], rec: ['admin', rec_], sall: ['admin', sall_], evalS: ['picker', evalS_], decide: ['admin', decide_], announce: ['admin', announce_], paper: ['admin', paper_], propose: ['admin', propose_], teamSave: ['admin', teamSave_],
+  agLink: ['admin', agLink_], fileDel: ['admin', fileDel_], agDone: ['admin', agDone_], rec: ['admin', rec_], sall: ['admin', sall_], evalS: ['picker', evalS_], decide: ['admin', decide_], announce: ['admin', announce_], paper: ['admin', paper_], propose: ['admin', propose_], teamSave: ['admin', teamSave_],
   check: ['', check_], pev: ['prof', pev_], expSet: ['admin', expSet_], finish: ['admin', finish_], drop: ['admin', drop_], sampleAdd: ['admin', sampleAdd_], sampleDel: ['admin', sampleDel_], fileOk: ['admin', fileOk_], codeSet: ['admin', codeSet_], mall: ['admin', mall_], mset: ['admin', mset_] };
-const WRITES = ['submit', 'revise', 'review', 'score', 'assign', 'state', 'publish', 'userAdd', 'userKey', 'userOff', 'crit', 'open', 'agReply', 'apply', 'sconfirm', 'agSave', 'agDone', 'rec', 'evalS', 'decide', 'announce', 'paper', 'teamSave', 'work', 'orgEval', 'check', 'pev', 'expSet', 'finish', 'drop', 'sampleAdd', 'sampleDel', 'upload', 'fileOk', 'mapply', 'mcancel', 'mkey', 'mset', 'login', 'codeSet'];
+const WRITES = ['submit', 'revise', 'review', 'score', 'assign', 'state', 'publish', 'userAdd', 'userKey', 'userOff', 'crit', 'open', 'agUp', 'agLink', 'fileDel', 'apply', 'sconfirm', 'agDone', 'rec', 'evalS', 'decide', 'announce', 'paper', 'teamSave', 'work', 'orgEval', 'check', 'pev', 'expSet', 'finish', 'drop', 'sampleAdd', 'sampleDel', 'upload', 'fileOk', 'mapply', 'mcancel', 'mkey', 'mset', 'login', 'codeSet'];
 
 function handle_(q) {
   let lock = null;
@@ -162,7 +162,7 @@ function own_(q) {
 }
 function status_(q) { const p = own_(q); return { no: p.no, st: p.st, at: p.at, ver: p.ver, memo: p.st === '보완' || p.st === '제외' ? p.memo : '', a: p.a, ag: agOrg_(p), teams: orgTeams_(p), files: files_(p.no).map(fpub_) }; }
 function orgTeams_(p) { const gs = rows_(TB.G).map(r => r.d).filter(g => g.pno === p.no && g.st !== '작성'); if (!gs.length) return []; const x = ctx_(); return gs.map(g => { const v = tview_(g, x), s6 = v.stages[5].my; return { id: v.id, st: v.st, dir: v.dir, n: v.mem.length, prof: v.prof, stages: v.stages.map(s => ({ t: s.t, w: s.w, st: s.my ? s.my.st : '' })), res: s6 ? { text: s6.text, link: s6.link } : null, org: v.org }; }); }
-function agOrg_(p) { const g = getA_(p.no); if (!g || g.st === '작성') return null; return { st: g.st, ver: g.ver, d: g.d, org: g.org, title: g.title, ok: g.ok, ask: g.ask, reg: g.reg ? { day: g.reg.day } : null }; }
+function agOrg_(p) { const g = getA_(p.no); return g && g.st === '등록' ? { st: g.st, reg: { day: g.reg.day } } : null; }
 function revise_(q) {
   const p = own_(q); if (['접수', '보완'].indexOf(p.st) < 0) fail_('지금은 내용을 고칠 수 없는 단계입니다.');
   const a = answers_(q.d);
@@ -224,7 +224,7 @@ function all_() {
     return o;
   });
   const rk = list.filter(p => p.avg != null && (p.st === '심의' || p.st === '선정')); rk.forEach(p => p.rank = 1 + rk.filter(z => z.avg > p.avg).length);
-  return { list: list, ags: rows_(TB.A).map(r => r.d), files: rows_(TB.F).map(r => r.d).filter(f => f.ref.charAt(0) === 'P').map(f => Object.assign(fpub_(f), { ref: f.ref })), napply: rows_(TB.N).filter(r => r.d.st === '접수').length, users: users_().map(pubU_), crit: getCrit_(), locked: sc.length > 0, vt: vtCount_(), ips: IPS, fields: FLD, lv: LV, depts: DEPTS, open: isOpen_() };
+  return { list: list, ags: rows_(TB.A).map(r => r.d), files: rows_(TB.F).map(r => r.d).filter(f => DOCS.indexOf(f.kind) >= 0).map(f => Object.assign(fpub_(f), { ref: f.ref, org: f.org || '' })), napply: rows_(TB.N).filter(r => r.d.st === '접수').length, users: users_().map(pubU_), crit: getCrit_(), locked: sc.length > 0, vt: vtCount_(), fields: FLD, lv: LV, depts: DEPTS, open: isOpen_() };
 }
 function assign_(q, me) {
   const p = getP_(q.no); if (['접수', '검토중'].indexOf(p.st) < 0) fail_('접수 또는 검토 중인 문제만 배정할 수 있습니다.');
@@ -262,8 +262,6 @@ function publish_(q, me) {
 }
 
 /* ---------- 기관 협약 ---------- */
-const IPS = ['만든 학생의 권리를 인정하고, 기관은 결과물을 내부 업무에 사용', '만든 학생과 기관이 함께 권리를 가짐', '별도 합의서로 정함'];
-const AG = { role: ['m', 60, 1], from: ['s', 10, 1], to: ['s', 10, 1], ip: ['s', 60, 1], secret: ['s', 600, 0], cost: ['s', 60, 1], extra: ['s', 1000, 0] };
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 function pick_(def, d) {
   const o = {}; d = d || {};
@@ -276,32 +274,36 @@ function pick_(def, d) {
 }
 function getA_(no) { const f = find_(TB.A, String(no)); return f ? f.d : null; }
 function putA_(g) { put_(TB.A, g.no, g.org, g.st, g); }
-function agSave_(q, me) {
-  const p = getP_(q.no); if (p.st !== '선정') fail_('선정된 문제만 협약서를 만들 수 있습니다.');
-  const d = pick_(AG, q.d); if (!DATE_RE.test(d.from) || !DATE_RE.test(d.to) || d.from >= d.to) fail_('협약 기간을 바르게 입력해 주십시오.');
-  const g = getA_(p.no) || { no: p.no, org: p.a.org, title: p.a.title, ver: 0 };
-  if (g.st === '등록') fail_('등록이 끝난 협약서는 고칠 수 없습니다. 등록을 취소한 뒤 고쳐 주십시오.');
-  if (g.ver) sh_(TB.L).appendRow([p.no, '수정 전 협약서(' + g.ver + '판)', safe_(me.name), now_(), JSON.stringify(g)]);
-  g.d = d; g.ver++; g.st = q.send ? '확인요청' : '작성'; g.ok = null; g.ask = ''; putA_(g);
-  log_(me.name, q.send ? '협약서 확인 요청' : '협약서 저장', p.no); return {};
+// 기관은 번호 없이 기관명만 적고 서류를 올림. 어느 문제의 서류인지는 관리자가 연결함
+function agUp_(q) {
+  if (q.hp) return {};
+  if (!isOpen_()) { let ok = 0; try { ok = auth_(q.key).roles.indexOf('admin') >= 0; } catch (x) {} if (!ok) fail_('아직 접수를 시작하지 않아 서류를 받지 않습니다.'); }
+  if (!fsReady_()) fail_('파일 받기를 아직 연결하지 않았습니다. 부트캠프사업단에 문의해 주십시오.');
+  const org = s_(q.org, 80), kind = String(q.kind); if (!org) fail_('기관명을 적어 주십시오.'); if (DOCS.indexOf(kind) < 0) fail_('제출할 수 없는 자료입니다.');
+  if (q.pi !== '예') fail_('개인정보 수집·이용 동의를 확인해 주십시오.');
+  const day = now_().slice(0, 10); if (rows_(TB.F).filter(r => r.d.org && norm_(r.d.org) === norm_(org) && r.d.at.slice(0, 10) === day).length >= 10) fail_('하루에 올릴 수 있는 파일 수를 넘었습니다. 부트캠프사업단에 문의해 주십시오.');
+  const c = CacheService.getScriptCache(), n = Number(c.get('agup') || 0); if (n >= 40) fail_('제출이 몰려 있습니다. 한 시간 뒤 다시 제출해 주십시오.');
+  const f = save_(q, kind, '', org, isOpen_() ? 0 : 1, org); c.put('agup', String(n + 1), 3600);
+  log_('제출 기관', FK[kind][0] + ' 파일 제출: ' + org, f.id); return { name: f.name };
 }
-function agReply_(q) {
-  const p = own_(q), g = getA_(p.no); if (!g || g.st !== '확인요청') fail_('지금은 확인할 협약서가 없습니다.');
-  if (Number(q.ver) !== g.ver) fail_('그사이 협약서가 바뀌었습니다. 화면을 새로 열어 다시 확인해 주십시오.');
-  if (q.ok) {
-    if (q.pi !== '예') fail_('개인정보 수집·이용 동의를 확인해 주십시오.');
-    const name = s_(q.name, 40), pos = s_(q.pos, 60); if (!name || !pos || !q.agree) fail_('확인하신 분의 성명과 직위를 적고 확인란을 표시해 주십시오.');
-    g.st = '기관확인'; g.ok = { name: name, pos: pos, at: now_(), ver: g.ver };
-  } else { g.ask = s_(q.memo, 1000); if (!g.ask) fail_('고칠 내용을 적어 주십시오.'); g.st = '수정요청'; }
-  putA_(g); log_('제안 기관', '협약서 ' + g.st, p.no); return {};
+function agDoc_(id) { const f = getF_(id); if (DOCS.indexOf(f.kind) < 0) fail_('기관 서류가 아닙니다.'); return f; }
+function agLink_(q, me) {
+  const f = agDoc_(q.id), no = String(q.no || '');
+  if (f.ref) { const g = getA_(f.ref); if (g && g.st === '등록') fail_('협약 등록이 끝난 서류입니다. 등록을 취소한 뒤 바꿔 주십시오.'); }
+  if (no && getP_(no).st !== '선정') fail_('선정된 문제에만 연결할 수 있습니다.');
+  f.ref = no; put_(TB.F, f.id, (no || f.org) + ' ' + FK[f.kind][0], f.st, f); log_(me.name, no ? '서류 연결 ' + f.id : '서류 연결 해제 ' + f.id, no); return {};
+}
+function fileDel_(q, me) {
+  const f = agDoc_(q.id); if (f.ref) fail_('문제에 연결된 서류는 연결을 해제한 뒤 지울 수 있습니다.');
+  fsTrash_(f.drive); delRows_(TB.F, r => r.id === f.id); log_(me.name, '서류 삭제 ' + f.id + ' ' + f.org, ''); return {};
 }
 function agDone_(q, me) {
-  const g = getA_(q.no); if (!g) fail_('협약서를 찾지 못했습니다.');
-  if (q.undo) { if (g.st !== '등록') fail_('등록된 협약서가 아닙니다.'); if (used_(g.no)) fail_('이 문제를 고른 학생이나 팀이 있어 등록을 취소할 수 없습니다.'); g.st = '기관확인'; g.reg = null; putA_(g); log_(me.name, '협약 등록 취소', g.no); return {}; }
-  if (g.st !== '기관확인') fail_('기관이 확인한 협약서만 등록할 수 있습니다.');
-  const day = s_(q.day, 10), doc = s_(q.doc, 200); if (!DATE_RE.test(day) || !doc || !q.sign) fail_('체결일과 서명본 보관 정보를 적고 서명본 확인란을 표시해 주십시오.');
-  if (!q.pledge && !files_(g.no, 'pledge').some(f => f.st === '확인')) fail_('참여기업·기관 대표 확약서를 확인해야 협약을 등록할 수 있습니다.');
-  g.reg = { day: day, doc: doc, by: me.name, at: now_() }; g.st = '등록'; putA_(g); log_(me.name, '협약 등록', g.no); return {};
+  const p = getP_(q.no), g = getA_(p.no);
+  if (q.undo) { if (!g || g.st !== '등록') fail_('등록된 협약이 아닙니다.'); if (used_(p.no)) fail_('이 문제를 고른 학생이나 팀이 있어 등록을 취소할 수 없습니다.'); g.st = '취소'; g.reg = null; putA_(g); log_(me.name, '협약 등록 취소', p.no); return {}; }
+  if (p.st !== '선정') fail_('선정된 문제만 협약을 등록할 수 있습니다.'); if (g && g.st === '등록') fail_('이미 등록된 협약입니다.');
+  const day = s_(q.day, 10); if (!DATE_RE.test(day)) fail_('체결일을 적어 주십시오.');
+  const lack = DOCS.filter(k => !files_(p.no, k).some(f => f.st === '확인')); if (lack.length && !q.paper) fail_(lack.map(k => FK[k][0]).join(', ') + ' 확인이 필요합니다. 서류를 따로 받았으면 확인란을 표시해 주십시오.');
+  putA_({ no: p.no, org: p.a.org, title: p.a.title, st: '등록', reg: { day: day, doc: lack.length ? '따로 받은 서류 있음' : '홈페이지 제출본', by: me.name, at: now_() } }); log_(me.name, '협약 등록', p.no); return {};
 }
 function used_(no) { return rows_(TB.T).some(r => ['취소', '포기', '미선발'].indexOf(r.d.st) < 0 && r.d.a.wish.indexOf(no) >= 0) || rows_(TB.G).some(r => r.d.pno === no); }
 
@@ -539,7 +541,8 @@ function drop_(q, me) {
 
 /* ---------- 제출 파일: 구글 드라이브 부트캠프 폴더에 비공개로 저장 ---------- */
 const FT = { pdf: ['application/pdf', '25504446'], jpg: ['image/jpeg', 'ffd8ff'], jpeg: ['image/jpeg', 'ffd8ff'], png: ['image/png', '89504e47'], hwpx: ['application/octet-stream', '504b0304'], docx: ['application/octet-stream', '504b0304'], pptx: ['application/octet-stream', '504b0304'], xlsx: ['application/octet-stream', '504b0304'], hwp: ['application/octet-stream', 'd0cf11e0'] };
-const FK = { pledge: ['참여기업·기관 대표 확약서', '1_확약서와 협약서', ['pdf', 'jpg', 'jpeg', 'png']], agree: ['서명한 협약서', '1_확약서와 협약서', ['pdf', 'jpg', 'jpeg', 'png']], resume: ['멘토 이력 자료', '2_멘토 신청', null], stage: ['단계 제출물', '3_팀 활동', null], est: ['견적 자료', '3_팀 활동', null], proof: ['활동비 증빙', '3_팀 활동', null] };
+const FK = { pledge: ['참여기업·기관 대표 확약서', '1_확약서와 협약서', ['pdf', 'jpg', 'jpeg', 'png']], agree: ['기관 협약서', '1_확약서와 협약서', ['pdf', 'jpg', 'jpeg', 'png']], resume: ['멘토 이력 자료', '2_멘토 신청', null], stage: ['단계 제출물', '3_팀 활동', null], est: ['견적 자료', '3_팀 활동', null], proof: ['활동비 증빙', '3_팀 활동', null] };
+const DOCS = ['agree', 'pledge'];
 const FMAX = 10 * 1024 * 1024;
 function fsDirs_() { return JSON.parse(PropertiesService.getScriptProperties().getProperty('DIRS') || 'null'); }
 function fsReady_() { return !!fsDirs_(); }
@@ -572,24 +575,26 @@ function who_(q) {
 }
 function upload_(q) {
   if (!fsReady_()) fail_('파일 받기를 아직 연결하지 않았습니다. 부트캠프사업단에 문의해 주십시오.');
-  const w = who_(q); if (w.c === 'P' && q.pi !== '예') fail_('개인정보 수집·이용 동의를 확인해 주십시오.');
-  const kind = String(q.kind), K = { P: ['pledge', 'agree'], S: ['stage', 'est', 'proof'], M: ['resume'] }[w.c];
+  const w = who_(q);
+  const kind = String(q.kind), K = { P: [], S: ['stage', 'est', 'proof'], M: ['resume'] }[w.c];
   if (K.indexOf(kind) < 0) fail_('제출할 수 없는 자료입니다.');
-  if (w.c === 'P' && w.p.st === '제외') fail_('선정되지 않은 문제입니다.');
-  if (kind === 'agree') { const g = getA_(w.ref); if (!g || g.st !== '기관확인') fail_('협약서 내용을 확인한 뒤 서명본을 제출할 수 있습니다.'); }
-  if (kind === 'pledge' && files_(w.ref, 'pledge').some(f => f.st === '확인')) fail_('이미 확인이 끝난 확약서입니다.');
   if (w.c === 'S' && (w.g.st !== '확정' || w.t.st !== '참여확정')) fail_('활동 중인 팀의 학생만 제출할 수 있습니다.');
   if (w.c === 'M' && w.m.st !== '접수') fail_('심사 중인 신청에만 자료를 더할 수 있습니다.');
+  if (rows_(TB.F).filter(r => r.d.ref === w.ref).length >= 60) fail_('제출할 수 있는 파일 수를 넘었습니다. 부트캠프사업단에 문의해 주십시오.');
+  const f = save_(q, kind, w.ref, w.label, w.vt ? 1 : 0); log_({ S: '학생', M: '멘토 신청자' }[w.c], FK[kind][0] + ' 파일 제출', w.ref); return { file: fpub_(f) };
+}
+// 형식, 크기, 내용을 확인하고 드라이브에 비공개로 저장
+function save_(q, kind, ref, label, vt, org) {
   const name = s_(q.name, 120).replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_'), ext = (name.match(/\.([a-z0-9]+)$/i) || [])[1], T = FT[String(ext).toLowerCase()], okx = FK[kind][2];
   if (!T || okx && okx.indexOf(String(ext).toLowerCase()) < 0) fail_(okx ? 'PDF, JPG, PNG 파일만 제출할 수 있습니다.' : 'PDF, 한글, 워드, 파워포인트, 엑셀, JPG, PNG 파일만 제출할 수 있습니다.');
   const b64 = String(q.data || ''), size = Math.floor(b64.length * 3 / 4); if (!b64 || !/^[A-Za-z0-9+/]+=*$/.test(b64)) fail_('파일을 읽지 못했습니다. 다시 골라 주십시오.'); if (size > FMAX) fail_('파일은 10MB까지 제출할 수 있습니다.');
   const hd = Utilities.base64Decode(b64.slice(0, 16)).map(x => ((x + 256) % 256).toString(16).padStart(2, '0')).join(''); if (hd.indexOf(T[1]) !== 0) fail_('파일 내용이 확장자와 맞지 않습니다. 원본 파일을 다시 골라 주십시오.');
-  const all = rows_(TB.F); if (all.filter(r => r.d.ref === w.ref).length >= 60) fail_('제출할 수 있는 파일 수를 넘었습니다. 부트캠프사업단에 문의해 주십시오.');
+  const all = rows_(TB.F);
   const c = CacheService.getScriptCache(), n = Number(c.get('upl') || 0); if (n >= 120) fail_('제출이 몰려 있습니다. 한 시간 뒤 다시 제출해 주십시오.'); c.put('upl', String(n + 1), 3600);
   const id = 'F' + String(all.reduce((m, r) => Math.max(m, Number(r.id.slice(1)) || 0), 0) + 1).padStart(5, '0');
-  const drive = fsPut_(w.ref + '_' + s_(w.label, 40).replace(/[\\/:*?"<>|]/g, '_') + '_' + FK[kind][0] + '_' + id + '.' + String(ext).toLowerCase(), T[0], b64, FK[kind][1]);
-  const f = { id: id, kind: kind, ref: w.ref, name: name, mime: T[0], size: size, drive: drive, at: now_(), st: w.c === 'P' ? '제출' : '', memo: '', vt: w.vt ? 1 : 0 };
-  put_(TB.F, id, w.ref + ' ' + FK[kind][0], f.st, f); log_({ P: '제안 기관', S: '학생', M: '멘토 신청자' }[w.c], FK[kind][0] + ' 파일 제출', w.ref); return { file: fpub_(f) };
+  const drive = fsPut_((ref ? ref + '_' : '') + s_(label, 40).replace(/[\\/:*?"<>|]/g, '_') + '_' + FK[kind][0] + '_' + id + '.' + String(ext).toLowerCase(), T[0], b64, FK[kind][1]);
+  const f = { id: id, kind: kind, ref: ref, name: name, mime: T[0], size: size, drive: drive, at: now_(), st: DOCS.indexOf(kind) >= 0 ? '제출' : '', memo: '', vt: vt }; if (org) f.org = org;
+  put_(TB.F, id, (ref || label) + ' ' + FK[kind][0], f.st, f); return f;
 }
 function getF_(id) { const f = find_(TB.F, String(id)); if (!f) fail_('파일을 찾지 못했습니다.'); return f.d; }
 function file_(q) {
@@ -599,7 +604,7 @@ function file_(q) {
   if (!ok) fail_('이 파일을 볼 권한이 없습니다.'); return { name: f.name, mime: f.mime, data: fsGet_(f.drive) };
 }
 function fileOk_(q, me) {
-  const f = getF_(q.id), memo = s_(q.memo, 500); if (['pledge', 'agree'].indexOf(f.kind) < 0) fail_('확인할 수 있는 서류가 아닙니다.'); if (!q.ok && !memo) fail_('기관에 보일 보완 사유를 적어 주십시오.');
+  const f = getF_(q.id), memo = s_(q.memo, 500); if (DOCS.indexOf(f.kind) < 0) fail_('확인할 수 있는 서류가 아닙니다.'); if (!f.ref) fail_('먼저 어느 문제의 서류인지 연결해 주십시오.'); if (!q.ok && !memo) fail_('기관에 보일 보완 사유를 적어 주십시오.');
   f.st = q.ok ? '확인' : '보완'; f.memo = memo; f.by = me.name; put_(TB.F, f.id, f.ref + ' ' + FK[f.kind][0], f.st, f); log_(me.name, FK[f.kind][0] + ' ' + f.st, f.ref); return {};
 }
 
@@ -661,7 +666,7 @@ const SAMPLE = [
   ['뷰티숍 종사자의 손 피부 질환과 손목 통증 예방', 6, '울산 소재 미용 업체', '글로벌뷰티과,물리치료과', '약품과 물을 자주 만지는 종사자는 손이 트고 손목이 아파도 참고 일한다. 보호 장갑은 감각이 둔해져 잘 쓰지 않는다.', '작업에 맞는 보호 방법을 알고 증상을 일찍 관리한다.', '작업별 보호 안내와 스트레칭 자료', 0],
   ['방사선 구역 직원의 안전 수칙을 쉽게 익히기', 0, '울산 소재 건강검진기관', '방사선과,평생교육상담과', '새로 온 직원과 청소 직원은 방사선 구역에서 지킬 일을 글로만 배운다. 표시가 어려운 말로 되어 있어 물어보는 사람이 많다.', '처음 온 직원도 그림을 보고 지킬 일을 바로 안다.', '쉬운 말 안전 표지와 짧은 교육 자료', 0],
   ['지역 축제 의료부스의 대기와 안내 개선', 5, '울산 소재 축제 운영기관', '웰니스문화관광과,응급구조과,글로벌케어과', '축제 의료부스는 위치를 찾기 어렵고 한꺼번에 사람이 몰린다. 가벼운 증상과 급한 증상이 섞여 기다리는 순서를 정하기 어렵다.', '방문객이 부스를 쉽게 찾고 급한 사람이 먼저 도움을 받는다.', '부스 배치안과 증상별 안내표', 2]];
-function vtCount_(lv) { return [TB.P, TB.T, TB.N].reduce((n, t) => n + rows_(t).filter(r => lv ? r.d.vt === lv : r.d.vt).length, 0); }
+function vtCount_(lv) { return [TB.P, TB.T, TB.N].reduce((n, t) => n + rows_(t).filter(r => lv ? r.d.vt === lv : r.d.vt).length, 0) + rows_(TB.F).filter(r => !r.d.ref && r.d.vt && (!lv || r.d.vt === lv)).length; }
 // 접수를 연 뒤에도 학과별 시험 문제로는 학생을 모집하지 않음
 function exOnly_(rec) { return isOpen_() && !!rec.vt; }
 function sampleAdd_(q, me) {
@@ -671,7 +676,7 @@ function sampleAdd_(q, me) {
   SAMPLE.forEach(x => { const no = 'P27-' + String(++n).padStart(3, '0'), dep = x[3].split(','); nos.push(no);
     const a = { title: x[0], prob: x[4], kind: FLD[x[1]], who: ['직원·실무자'], freq: '자주', worry: [], tried: '', goal: x[5], want: [x[6]], others: '', link: '', linkorg: '', open: ['현장 방문·관찰'], care: [], dup: '아니다', dupname: '', join: ['문제 제시', '결과 확인·평가'], mou: '', pub: '기관명과 내용 모두 가능', org: x[2], area: '울산', biz: FLD[x[1]], agree: '아니오', cname: '', cpos: '', ctel: '' };
     const p = { no: no, st: '선정', a: a, ch: hash_(rand_()), at: t, mentors: [], ver: 1, memo: '', vt: 2, show: { title: x[0], sum: x[4], major: dep.join(', '), goal: x[5], out: x[6], field: FLD[x[1]], level: LV[x[7]] } };
-    const g = { no: no, org: x[2], title: x[0], ver: 1, st: '등록', vt: 2, ask: '', d: { role: a.join, from: '2027-03-01', to: '2028-02-29', ip: IPS[0], secret: '', cost: '기관 부담 없음', extra: '' }, ok: { name: '-', pos: '-', at: t, ver: 1 }, reg: { day: '2027-02-01', doc: '시험 자료', by: me.name, at: t } };
+    const g = { no: no, org: x[2], title: x[0], st: '등록', vt: 2, reg: { day: '2027-02-01', doc: '시험 자료', by: me.name, at: t } };
     pr.push([no, safe_('[시험] ' + x[0]), '선정', t, JSON.stringify(p)]); ar.push([no, safe_('[시험] ' + x[2]), '등록', t, JSON.stringify(g)]); });
   [[TB.P, pr], [TB.A, ar]].forEach(z => { const s = sh_(z[0]); z[1].forEach(r => s.appendRow(r)); });
   put_(TB.C, 'rec', '학생 모집', '모집', { on: 1, year: 2027, term: '1학기', from: t.slice(0, 10), to: '2027-03-05', nos: nos, vt: 2 });
@@ -685,11 +690,12 @@ function wipe_(lv, me) {
   const P = {}, T = {}, G = {}; rows_(TB.P).forEach(r => { if (hit(r.d)) P[r.id] = 1; }); rows_(TB.T).forEach(r => { if (hit(r.d) || r.d.a.wish.some(n => P[n])) T[r.id] = 1; });
   rows_(TB.G).forEach(r => { if (P[r.d.pno] || r.d.mem.some(m => T[m])) G[r.id] = 1; });
   const N = {}; rows_(TB.N).forEach(r => { if (hit(r.d)) N[r.id] = 1; });
-  rows_(TB.F).filter(r => P[r.d.ref] || G[r.d.ref] || N[r.d.ref]).forEach(r => { try { fsTrash_(r.d.drive); } catch (x) { console.error(x); } });
-  delRows_(TB.F, r => P[r.d.ref] || G[r.d.ref] || N[r.d.ref]); delRows_(TB.U, r => hit(r.d));
-  const n = delRows_(TB.N, r => N[r.id]) + delRows_(TB.W, r => G[r.d.team]) + delRows_(TB.G, r => G[r.id]) + delRows_(TB.E, r => T[r.d.id]) + delRows_(TB.T, r => T[r.id]) + delRows_(TB.A, r => P[r.id]) + delRows_(TB.S, r => P[r.d.no]) + delRows_(TB.R, r => P[r.d.no]) + delRows_(TB.P, r => P[r.id]);
+  const fh = r => P[r.d.ref] || G[r.d.ref] || N[r.d.ref] || DOCS.indexOf(r.d.kind) >= 0 && hit(r.d);
+  rows_(TB.F).filter(fh).forEach(r => { try { fsTrash_(r.d.drive); } catch (x) { console.error(x); } });
+  const FI = {}; rows_(TB.F).filter(fh).forEach(r => FI[r.id] = 1); const nf = rows_(TB.F).filter(r => !r.d.ref && fh(r)).length; delRows_(TB.F, fh); delRows_(TB.U, r => hit(r.d));
+  const n = nf + delRows_(TB.N, r => N[r.id]) + delRows_(TB.W, r => G[r.d.team]) + delRows_(TB.G, r => G[r.id]) + delRows_(TB.E, r => T[r.d.id]) + delRows_(TB.T, r => T[r.id]) + delRows_(TB.A, r => P[r.id]) + delRows_(TB.S, r => P[r.d.no]) + delRows_(TB.R, r => P[r.d.no]) + delRows_(TB.P, r => P[r.id]);
   // 이력에는 수정 전 신청 내용이 들어 있을 수 있어 함께 지움
-  delRows_(TB.L, r => P[r.id] || N[r.id] || T[r.id] || G[r.id.split(':')[0]]);
+  delRows_(TB.L, r => P[r.id] || FI[r.id] || N[r.id] || T[r.id] || G[r.id.split(':')[0]]);
   const rec = getRec_(); rec.nos = rec.nos.filter(x => !P[x]); if (!rec.nos.length) rec.on = 0; if (!rec.nos.length) delete rec.vt; put_(TB.C, 'rec', '학생 모집', rec.on ? '모집' : '닫힘', rec);
   log_(me.name, '시험 자료 모두 지우기 ' + n + '건'); return { n: n };
 }
@@ -713,11 +719,11 @@ function checkFlow() {
     bad('외부 문제 등록 차단', { a: 'submit', d: D }); const s = k('문제 등록', 'submit', { d: D }), cr = { no: s.no, code: s.code };
     k('검토자 배정', 'assign', { no: s.no, ids: [m1.id, m2.id] }); [m1, m2].forEach(m => h('멘토 검토', { a: 'review', key: m.key, no: s.no, done: 1, d: { def: '점검', output: '점검', level: '점검', verdict: '적합' } })); k('심의 상정', 'state', { no: s.no, st: '심의' });
     h('위원 채점', { a: 'score', key: j.key, no: s.no, v: getCrit_().map(() => 1) }); k('선정', 'state', { no: s.no, st: '선정', chk: { join: 1, dup: 1, irb: 1 } });
-    k('협약서 보내기', 'agSave', { no: s.no, send: 1, d: { role: ['문제 제시'], from: '2027-03-01', to: '2028-02-29', ip: IPS[0], cost: '없음', secret: '', extra: '' } }); h('기관 확인', Object.assign({ a: 'agReply', ver: 1, ok: 1, name: '점검', pos: '점검', agree: '예', pi: '예' }, cr));
-    const up = (n, c, kind, pi) => h(n, Object.assign({ a: 'upload', kind: kind, name: '점검.pdf', data: pdf, pi: pi }, c)).file;
-    bad('동의 없는 확약서 차단', Object.assign({ a: 'upload', kind: 'pledge', name: '점검.pdf', data: pdf }, cr)); const f = up('확약서 제출', cr, 'pledge', '예'); up('협약서 서명본 제출', cr, 'agree', '예');
-    if (h('제출 파일 열기', Object.assign({ a: 'file', id: f.id }, cr)).data !== pdf) throw new Error('내용이 다름'); bad('다른 사람의 파일 열람 차단', { a: 'file', id: f.id }); bad('멘토의 확약서 열람 차단', { a: 'file', id: f.id, key: m1.key });
-    k('확약서 확인', 'fileOk', { id: f.id, ok: 1 }); k('협약 등록', 'agDone', { no: s.no, day: '2027-02-01', doc: '점검', sign: 1 }); k('문제 공개', 'publish', { no: s.no, on: 1, ok: 1, title: '점검', sum: '점검', major: '간호학과' });
+    const up = (n, c, kind) => h(n, Object.assign({ a: 'upload', kind: kind, name: '점검.pdf', data: pdf }, c)).file, au = o => Object.assign({ a: 'agUp', org: '점검 기관', name: '점검.pdf', data: pdf, pi: '예' }, o);
+    bad('접수 전 외부 서류 차단', au({ kind: 'agree' })); bad('동의 없는 서류 차단', au({ kind: 'agree', key: key, pi: '' })); DOCS.forEach(x => h('기관 서류 올리기', au({ kind: x, key: key })));
+    const fs = k('받은 서류 보기', 'all').files.filter(f => !f.ref && f.org === '점검 기관'); if (fs.length !== 2) throw new Error('받은 서류 수가 다름');
+    if (k('제출 파일 열기', 'file', { id: fs[0].id }).data !== pdf) throw new Error('내용이 다름'); bad('외부의 파일 열람 차단', { a: 'file', id: fs[0].id }); bad('멘토의 서류 열람 차단', { a: 'file', id: fs[0].id, key: m1.key });
+    fs.forEach(f => { k('문제와 연결', 'agLink', { id: f.id, no: s.no }); k('서류 확인', 'fileOk', { id: f.id, ok: 1 }); }); k('협약 등록', 'agDone', { no: s.no, day: '2027-02-01' }); k('문제 공개', 'publish', { no: s.no, on: 1, ok: 1, title: '점검', sum: '점검', major: '간호학과' });
     k('학생 모집 설정', 'rec', { on: 1, term: '1학기', from: '2026-01-01', to: '2099-12-31', nos: [s.no] });
     const S = [1, 2, 3, 4].map(i => k('학생 신청', 'apply', { d: { name: '점검' + i, sid: 'CHECK' + i, dept: '간호학과', year: '2학년', tel: '점검', wish: [s.no], why: '점검', plan: '점검', exp: '점검', coop: '점검', role: ['점검'], ai: '점검', time: ['월 저녁'], once: '예', pi: '예', pv: '예' } }));
     S.forEach(t => h('학생 심사', { a: 'evalS', key: p1.key, id: t.no, v: [1, 1, 1, 1] })); k('선발', 'decide', { set: S.map(t => ({ id: t.no, res: '선발' })) }); k('발표', 'announce', { ok: 1 });
