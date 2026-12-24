@@ -901,7 +901,7 @@ function setKey(k){KEY=k;ME=null;try{k?sessionStorage.setItem('bk',k):sessionSto
 async function call(a,q={}){q={...q,a,key:KEY};let r;const at=location.hash;
  if(!API)r=JSON.parse(JSON.stringify(handle_(JSON.parse(JSON.stringify(q)))));
  else{try{r=await(await fetch(API,{method:'POST',body:JSON.stringify(q)})).json()}catch(e){throw new Error('연결하지 못했습니다. 인터넷 상태를 확인하고 다시 눌러 주십시오.')}}
- const fix=t=>t.replace(/(부트캠프)?사업단/g,'부트캠프사업단');if(a==='info'&&!r.err){INF=r
+ const fix=t=>t.replace(/(부트캠프)?사업단/g,'부트캠프사업단');if(a==='info'&&!r.err)INF=r;
  // 기다리는 동안 다른 화면으로 옮겼으면 늦게 온 답으로 새 화면을 덮지 않음
  if(API&&location.hash!==at)return new Promise(()=>{});
  if(r.err)throw new Error(fix(r.err));if(r.me)r.me.name=fix(r.me.name);return r}
