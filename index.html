@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>춘해보건대학교 문제해결형 부트캠프</title>
+<link rel="icon" href="img/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="256x256" href="img/icon-256.png"><link rel="apple-touch-icon" href="img/icon-180.png"><link rel="manifest" href="img/site.webmanifest"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>춘해보건대학교 문제해결형 부트캠프</title>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 :root{--g:#2f62e6;--b:#1f3fb8;--dk:#0b1440;--gl:#eaf1ff;--sf:#f7fafd;--t:#0f0f16;--m:#667085;--line:#dfe5ee;--ok:#0e7a45;--okb:#e7f6ec;--wa:#8a5200;--wab:#fff4d6;--no:#b3261e;--nob:#fde8e8;--w:1240px;--hd:89px;--gr:linear-gradient(90deg,#1f14b4,#3f97ff)}
@@ -91,10 +91,13 @@ const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 const J=v=>Array.isArray(v)?v.join(', '):v;
 let KEY='',ME=null;try{KEY=sessionStorage.getItem('bk')||''}catch(e){}
 function setKey(k){KEY=k;ME=null;try{k?sessionStorage.setItem('bk',k):sessionStorage.removeItem('bk')}catch(e){}}
-async function call(a,q={}){q={...q,a,key:KEY};let r;
+async function call(a,q={}){q={...q,a,key:KEY};let r;const at=location.hash;
  if(!API)r=JSON.parse(JSON.stringify(handle_(JSON.parse(JSON.stringify(q)))));
  else{try{r=await(await fetch(API,{method:'POST',body:JSON.stringify(q)})).json()}catch(e){throw new Error('연결하지 못했습니다. 인터넷 상태를 확인하고 다시 눌러 주십시오.')}}
- const fix=t=>t.replace(/(부트캠프)?사업단/g,'부트캠프사업단');if(r.err)throw new Error(fix(r.err));if(r.me)r.me.name=fix(r.me.name);if(a==='info'){INF=r;$('#tb').hidden=!API||r.open}return r}
+ const fix=t=>t.replace(/(부트캠프)?사업단/g,'부트캠프사업단');if(a==='info'&&!r.err){INF=r;$('#tb').hidden=!API||r.open}
+ // 기다리는 동안 다른 화면으로 옮겼으면 늦게 온 답으로 새 화면을 덮지 않음
+ if(API&&location.hash!==at)return new Promise(()=>{});
+ if(r.err)throw new Error(fix(r.err));if(r.me)r.me.name=fix(r.me.name);return r}
 function say(t,k='e',at){$$('.msg.live').forEach(x=>x.remove());const d=document.createElement('div');d.className='msg live '+k;d.setAttribute('role','alert');d.textContent=t;(at||$('#app')).append(d);d.scrollIntoView({block:'nearest'})}
 async function busy(b,f,at){b.disabled=true;try{await f()}catch(e){say(e.message,'e',at)}finally{b.disabled=false}}
 
