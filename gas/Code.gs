@@ -1295,6 +1295,18 @@ function takeIn_() {
   s.getDataRange().getValues().slice(1).forEach(r => { if (!r[4]) return; const d = JSON.parse(r[4]); if (d.no !== String(r[0])) fail_('가져올 번호가 맞지 않습니다: ' + r[0]); if (has.indexOf(d.no) >= 0) return; putP_(d); has.push(d.no); n++; });
   return n;
 }
+// 이미 등록한 문제를 심의 전에 공개함. 시트의 '공개하기' 탭(문제 시트와 같은 5열, 자료 칸은 {no, show, by})을 읽음. 다 쓴 탭은 손으로 지움
+function openMore() {
+  const lock = LockService.getScriptLock(); lock.waitLock(30000); MEM = {};
+  const s = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getSheetByName('공개하기'); if (!s) { lock.releaseLock(); console.log("'공개하기' 탭이 없습니다."); return; }
+  const rec = getRec_(), done = [];
+  s.getDataRange().getValues().slice(1).forEach(r => {
+    if (!r[4]) return; const d = JSON.parse(r[4]), p = getP_(d.no); if (d.no !== String(r[0])) fail_('번호가 맞지 않습니다: ' + r[0]); if (p.vt || p.st === '제외' || p.show) return;
+    p.show = d.show; p.pre = 1; p.pubok = { by: d.by, at: now_() }; putP_(p); log_(d.by, '홈페이지 공개', p.no); done.push(p.no); if (rec.on && rec.nos.indexOf(p.no) < 0) rec.nos.push(p.no);
+  });
+  if (rec.on && done.length) put_(TB.C, 'rec', '학생 모집', '모집', rec);
+  SpreadsheetApp.flush(); bump_(); lock.releaseLock(); MEM = {}; console.log('공개한 문제 ' + done.length + '건, 모집 중 ' + rec.nos.length + '건: ' + rec.nos.join(', '));
+}
 function swapSample() {
   const lock = LockService.getScriptLock(); lock.waitLock(30000); MEM = {};
   const add = takeIn_(); if (add) console.log('가져온 문제 ' + add + '건');
