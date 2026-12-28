@@ -36,8 +36,8 @@ const AUTHED = { me: ['', me_], review: ['mentor', review_], score: ['judge', sc
   publish: ['admin', publish_], userAdd: ['admin', userAdd_], userKey: ['admin', userKey_], userMt: ['admin', userMt_], userOff: ['admin', userOff_], crit: ['admin', crit_], pnp: ['prof', pnp_], open: ['admin', open_],
   agLink: ['admin', agLink_], fileDel: ['admin', fileDel_], agDone: ['admin', agDone_], rec: ['admin', rec_], sall: ['admin', sall_], evalS: ['picker', evalS_], decide: ['admin', decide_], announce: ['admin', announce_], paper: ['admin', paper_], propose: ['admin', propose_], teamSave: ['admin', teamSave_], probX: ['admin', probX_],
   check: ['', check_], pev: ['prof', pev_], expSet: ['admin', expSet_], finish: ['admin', finish_], drop: ['admin', drop_], sampleAdd: ['admin', sampleAdd_], sampleDel: ['admin', sampleDel_], fileOk: ['admin', fileOk_], codeSet: ['admin', codeSet_], mall: ['admin', mall_], mset: ['admin', mset_],
-  oath: ['', oath_], wset: ['', wset_], coach: ['', coach_], ops: ['admin', ops_], note: ['admin', note_], askSet: ['admin', askSet_], resPub: ['admin', resPub_], oall: ['admin', oall_], pinReset: ['admin', pinReset_], mkSet: ['admin', mkSet_], purge: ['admin', purge_], bkNow: ['admin', bkNow_] };
-const WRITES = ['submit', 'revise', 'review', 'score', 'assign', 'state', 'publish', 'userAdd', 'userKey', 'userOff', 'crit', 'open', 'agUp', 'agLink', 'fileDel', 'apply', 'sconfirm', 'agDone', 'rec', 'evalS', 'decide', 'announce', 'paper', 'teamSave', 'probX', 'work', 'orgEval', 'check', 'pev', 'pnp', 'expSet', 'finish', 'drop', 'sampleAdd', 'sampleDel', 'upload', 'fileOk', 'mapply', 'mcancel', 'mkey', 'mset', 'login', 'codeSet', 'after', 'ask', 'survey', 'oath', 'wset', 'coach', 'ops', 'note', 'askSet', 'resPub', 'pinSet', 'pinReset', 'mkIn', 'mkSet', 'orgAns', 'orgMid', 'purge', 'bkNow'];
+  oath: ['', oath_], wset: ['', wset_], coach: ['', coach_], ops: ['admin', ops_], note: ['admin', note_], askSet: ['admin', askSet_], resPub: ['admin', resPub_], oall: ['admin', oall_], pinReset: ['admin', pinReset_], mkSet: ['admin', mkSet_], purge: ['admin', purge_], bkNow: ['admin', bkNow_], bookList: ['admin', bookList_], bookGet: ['admin', bookGet_], bookUp: ['admin', bookUp_], bookEnd: ['admin', bookEnd_] };
+const WRITES = ['submit', 'revise', 'review', 'score', 'assign', 'state', 'publish', 'userAdd', 'userKey', 'userOff', 'crit', 'open', 'agUp', 'agLink', 'fileDel', 'apply', 'sconfirm', 'agDone', 'rec', 'evalS', 'decide', 'announce', 'paper', 'teamSave', 'probX', 'work', 'orgEval', 'check', 'pev', 'pnp', 'expSet', 'finish', 'drop', 'sampleAdd', 'sampleDel', 'upload', 'fileOk', 'mapply', 'mcancel', 'mkey', 'mset', 'login', 'codeSet', 'after', 'ask', 'survey', 'oath', 'wset', 'coach', 'ops', 'note', 'askSet', 'resPub', 'pinSet', 'pinReset', 'mkIn', 'mkSet', 'orgAns', 'orgMid', 'purge', 'bkNow', 'bookEnd'];
 
 function handle_(q) {
   let lock = null;
@@ -864,6 +864,44 @@ function fsTrash_(id) { fsReq_('https://www.googleapis.com/drive/v3/files/' + id
 // 드라이브 휴지통으로 보냄(구글이 30일 뒤 완전히 지움). 이미 없는 파일이면 그냥 넘어감
 function fsDrop_(id) { try { fsTrash_(id); } catch (x) { if (!/응답 404/.test(x.message)) throw x; } }
 function fsCopy_(id, name, memo) { return JSON.parse(fsReq_('https://www.googleapis.com/drive/v3/files/' + id + '/copy?fields=id', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ name: name, description: memo, parents: [fsDir_(BKD)] }) }).getContentText()).id; }
+
+/* ---------- 사례집 자료실: 캡스톤디자인 사례집 원본. 이름과 학번이 들어 있어 비공개 폴더에 두고 관리자만 내려받음 ---------- */
+// 파일이 커서 8MB씩 나누어 보내고 받음(구글은 256KB의 배수만 이어 받음)
+const BKS = '6_캡스톤디자인 사례집(관리자 전용)', BPART = 8 * 1024 * 1024, BMAX = 400 * 1024 * 1024;
+function fsPart_(id, a, b) { return Utilities.base64Encode(fsReq_('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=' + a + '-' + b } }).getContent()); }
+function fsOpen_(name, dir) { const h = fsReq_('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ name: name, mimeType: 'application/pdf', parents: [fsDir_(dir)] }) }).getHeaders(); return h.Location || h.location; }
+function fsSend_(url, b64, from, total) {
+  const y = Utilities.base64Decode(b64), r = UrlFetchApp.fetch(url, { method: 'put', contentType: 'application/pdf', payload: y, headers: { 'Content-Range': 'bytes ' + from + '-' + (from + y.length - 1) + '/' + total }, followRedirects: false, muteHttpExceptions: true }), c = r.getResponseCode();
+  if (c === 308) return ''; if (c >= 300) throw new Error('드라이브 응답 ' + c); return JSON.parse(r.getContentText()).id;
+}
+function fsLs_(dir) { return JSON.parse(fsReq_('https://www.googleapis.com/drive/v3/files?pageSize=100&fields=files(id,name,size,md5Checksum)&q=' + encodeURIComponent("'" + fsDir_(dir) + "' in parents and trashed = false")).getContentText()).files; }
+function books_() { const f = find_(TB.C, 'books'); return f ? f.d.list : []; }
+function booksPut_(L) { put_(TB.C, 'books', '사례집 자료실', '저장', { list: L.sort((a, b) => a.y < b.y ? 1 : -1) }); }
+function bookName_(y) { return y + ' 캡스톤디자인 사례집.pdf'; }
+function bookYear_(v) { const y = s_(v, 4); if (!/^20\d\d$/.test(y)) fail_('연도를 네 자리로 적어 주십시오. 예: 2026'); return y; }
+function bookList_() { return { list: books_().map(b => ({ y: b.y, name: bookName_(b.y), size: b.size, at: b.at })) }; }
+function bookGet_(q, me) {
+  const b = books_().filter(x => x.y === String(q.y))[0], n = Number(q.n || 0); if (!b) fail_('저장된 사례집이 아닙니다.'); const parts = Math.ceil(b.size / BPART); if (!Number.isInteger(n) || n < 0 || n >= parts) fail_('파일의 범위를 벗어났습니다.');
+  if (!n) log_(me.name, '사례집 원본 내려받기', b.y); return { parts: parts, data: fsPart_(b.id, n * BPART, Math.min(b.size, (n + 1) * BPART) - 1) };
+}
+function bookUp_(q, me) {
+  if (!fsReady_()) fail_('드라이브를 아직 연결하지 않았습니다.'); const pr = PropertiesService.getScriptProperties(), y = bookYear_(q.y), n = Number(q.n), size = Number(q.size), data = String(q.data || '');
+  if (!Number.isInteger(size) || size < 5 || size > BMAX) fail_('파일은 400MB까지 올릴 수 있습니다.'); if (!Number.isInteger(n) || n < 0 || n * BPART >= size) fail_('파일의 범위를 벗어났습니다.');
+  const len = Math.floor(data.length * 3 / 4) - (/==$/.test(data) ? 2 : /=$/.test(data) ? 1 : 0); if (len !== Math.min(BPART, size - n * BPART)) fail_('파일이 끝까지 오지 않았습니다. 다시 올려 주십시오.');
+  let u = n ? JSON.parse(pr.getProperty('BKUP') || 'null') : null; if (!n) { if (data.slice(0, 5) !== 'JVBER') fail_('PDF 파일만 올릴 수 있습니다.'); u = { y: y, size: size, by: me.id, n: 0, url: fsOpen_(bookName_(y), BKS) }; }
+  if (!u || u.y !== y || u.size !== size || u.by !== me.id || u.n !== n) fail_('올리던 파일이 끊어졌습니다. 처음부터 다시 올려 주십시오.');
+  const id = fsSend_(u.url, data, n * BPART, size); u.n = n + 1; if (id) { u.id = id; u.url = ''; } pr.setProperty('BKUP', JSON.stringify(u)); return { done: id ? 1 : 0 };
+}
+function bookEnd_(q, me) {
+  const pr = PropertiesService.getScriptProperties(), u = JSON.parse(pr.getProperty('BKUP') || 'null'); if (!u || !u.id || u.by !== me.id || u.y !== String(q.y)) fail_('끝까지 올린 파일이 없습니다. 다시 올려 주십시오.');
+  const L = books_(), old = L.filter(b => b.y === u.y)[0]; booksPut_(L.filter(b => b.y !== u.y).concat({ y: u.y, size: u.size, id: u.id, at: now_() })); pr.deleteProperty('BKUP'); if (old) fsDrop_(old.id); log_(me.name, '사례집 원본 ' + (old ? '바꿈' : '올림'), u.y); return {};
+}
+// 편집기에서 실행: 2017~2025 사례집을 한꺼번에 넣을 때 씀. bookOpen 이 올릴 주소를 만들고, 다 올린 뒤 bookClose 가 폴더의 파일을 자료실에 등록함
+function bookOpen() { const h = books_().map(b => b.y); for (let y = 2017; y <= 2025; y++) if (h.indexOf(String(y)) < 0) console.log(y + ' ' + fsOpen_(bookName_(y), BKS)); }
+function bookClose() {
+  const L = books_(), F = fsLs_(BKS); F.forEach(f => { const y = f.name.slice(0, 4); if (f.name === bookName_(y) && !L.some(b => b.y === y)) L.push({ y: y, size: Number(f.size), id: f.id, at: now_() }); }); booksPut_(L); bump_();
+  console.log('자료실 ' + L.length + '권\n' + F.map(f => f.name + ' ' + f.size + ' ' + f.md5Checksum).join('\n'));
+}
 
 /* ---------- 백업: 날마다 처음 저장할 때 시트 전체의 사본을 만들고 최근 14일치만 둠 ---------- */
 const BKD = '5_백업(자동)', BKN = 14;
