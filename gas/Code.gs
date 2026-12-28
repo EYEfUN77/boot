@@ -1307,6 +1307,17 @@ function openMore() {
   if (rec.on && done.length) put_(TB.C, 'rec', '학생 모집', '모집', rec);
   SpreadsheetApp.flush(); bump_(); lock.releaseLock(); MEM = {}; console.log('공개한 문제 ' + done.length + '건, 모집 중 ' + rec.nos.length + '건: ' + rec.nos.join(', '));
 }
+// 문제 제목을 한꺼번에 바꿈. 시트의 '제목바꾸기' 탭(번호, 새 제목, 지금 제목)을 읽고, 지금 제목이 다르면 건너뜀. 다 쓴 탭은 손으로 지움
+function renameAll() {
+  const lock = LockService.getScriptLock(); lock.waitLock(30000); MEM = {};
+  const s = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('SHEET_ID')).getSheetByName('제목바꾸기'); if (!s) { lock.releaseLock(); console.log("'제목바꾸기' 탭이 없습니다."); return; }
+  const done = [], skip = [];
+  s.getDataRange().getValues().slice(1).forEach(r => {
+    if (!r[0] || !r[1]) return; const p = getP_(String(r[0])), t = s_(r[1], 80); if (p.a.title !== String(r[2])) { skip.push(p.no); return; }
+    p.a.title = t; if (p.show) p.show.title = t; if (p.draft) p.draft.title = t; putP_(p); log_('부트캠프사업단 관리자', '제목 변경: ' + r[2], p.no); done.push(p.no);
+  });
+  SpreadsheetApp.flush(); bump_(); lock.releaseLock(); MEM = {}; console.log('제목을 바꾼 문제 ' + done.length + '건, 건너뛴 문제 ' + skip.length + '건 ' + skip.join(', '));
+}
 function swapSample() {
   const lock = LockService.getScriptLock(); lock.waitLock(30000); MEM = {};
   const add = takeIn_(); if (add) console.log('가져온 문제 ' + add + '건');
