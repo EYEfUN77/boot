@@ -31,7 +31,7 @@ function doPost(e) {
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function fail_(m, need) { const e = new Error(m); e.user = 1; if (need) e.need = need; throw e; }
 
-const PUBLIC = { info: info_, submit: submit_, status: status_, revise: revise_, agUp: agUp_, apply: apply_, sstatus: sstatus_, sconfirm: sconfirm_, work: work_, orgEval: orgEval_, upload: upload_, file: file_, mapply: mapply_, mstatus: mstatus_, mcancel: mcancel_, mkey: mkey_, login: login_, sigNew: sigNew_, sigPut: sigPut_, sigGet: sigGet_, after: after_, ask: ask_, askSee: askSee_, survey: survey_, pinSet: pinSet_, mkIn: mkIn_, certv: certv_, orgAns: orgAns_, orgMid: orgMid_ };
+const PUBLIC = { info: info_, past: past_, submit: submit_, status: status_, revise: revise_, agUp: agUp_, apply: apply_, sstatus: sstatus_, sconfirm: sconfirm_, work: work_, orgEval: orgEval_, upload: upload_, file: file_, mapply: mapply_, mstatus: mstatus_, mcancel: mcancel_, mkey: mkey_, login: login_, sigNew: sigNew_, sigPut: sigPut_, sigGet: sigGet_, after: after_, ask: ask_, askSee: askSee_, survey: survey_, pinSet: pinSet_, mkIn: mkIn_, certv: certv_, orgAns: orgAns_, orgMid: orgMid_ };
 const AUTHED = { me: ['', me_], review: ['mentor', review_], score: ['judge', score_], all: ['admin', all_], assign: ['admin', assign_], state: ['admin', state_],
   publish: ['admin', publish_], userAdd: ['admin', userAdd_], userKey: ['admin', userKey_], userMt: ['admin', userMt_], userOff: ['admin', userOff_], crit: ['admin', crit_], pnp: ['prof', pnp_], open: ['admin', open_],
   agLink: ['admin', agLink_], fileDel: ['admin', fileDel_], agDone: ['admin', agDone_], rec: ['admin', rec_], sall: ['admin', sall_], evalS: ['picker', evalS_], decide: ['admin', decide_], announce: ['admin', announce_], paper: ['admin', paper_], propose: ['admin', propose_], teamSave: ['admin', teamSave_], probX: ['admin', probX_],
@@ -277,7 +277,7 @@ function info_() {
 }
 function infoNew_() {
   const rec = getRec_(), nos = recNos_(rec);
-  return { v: 8, notes: notes_(), results: results_(), ops: getOps_(), rep: REP, safe: SAFE, peer: PEER, after: AFTER, std: { stg: STG, crit: PCRIT, rl: RL6, aic: AICS, mid: MIDR, md: MODE, sch: SCHN, mty: MTY }, askk: ASK, svq: SVQ, open: isOpen_(), up: SBX ? true : fsReady_(), areas: AREAS.slice(0, 4), rec: { on: recOpen_(rec), term: rec.term, from: rec.from, to: rec.to }, depts: DEPTS, scrit: SCRIT_T.map((t, i) => ({ t: t, a: SCRIT['1학기'][i], b: SCRIT['2학기'][i] })), crit: getCrit_(), fields: FLD, list: rows_(TB.P).map(r => r.d).filter(seen_).map(p => ({ no: p.no, pre: p.st === '선정' ? 0 : 1, title: p.show.title, sum: p.show.sum, major: p.show.major, goal: p.show.goal || '', out: p.show.out || '', field: p.show.field || '', level: p.show.level || '', rec: recOpen_(rec) && nos.indexOf(p.no) >= 0 ? 1 : 0, org: p.a.pub === '기관명과 내용 모두 가능' ? p.a.org : '' })) };
+  return { v: 8, notes: notes_(), results: results_(), pb: pastL_().length, ops: getOps_(), rep: REP, safe: SAFE, peer: PEER, after: AFTER, std: { stg: STG, crit: PCRIT, rl: RL6, aic: AICS, mid: MIDR, md: MODE, sch: SCHN, mty: MTY }, askk: ASK, svq: SVQ, open: isOpen_(), up: SBX ? true : fsReady_(), areas: AREAS.slice(0, 4), rec: { on: recOpen_(rec), term: rec.term, from: rec.from, to: rec.to }, depts: DEPTS, scrit: SCRIT_T.map((t, i) => ({ t: t, a: SCRIT['1학기'][i], b: SCRIT['2학기'][i] })), crit: getCrit_(), fields: FLD, list: rows_(TB.P).map(r => r.d).filter(seen_).map(p => ({ no: p.no, pre: p.st === '선정' ? 0 : 1, title: p.show.title, sum: p.show.sum, major: p.show.major, goal: p.show.goal || '', out: p.show.out || '', field: p.show.field || '', level: p.show.level || '', rec: recOpen_(rec) && nos.indexOf(p.no) >= 0 ? 1 : 0, org: p.a.pub === '기관명과 내용 모두 가능' ? p.a.org : '' })) };
 }
 function submit_(q) {
   if (q.hp) return { no: '-', code: '-' };
@@ -1143,7 +1143,7 @@ function survey_(q) {
 }
 function fsSalt_() { const p = PropertiesService.getScriptProperties(); let s = p.getProperty('SVS'); if (!s) { s = rand_(); p.setProperty('SVS', s); } return s; }
 function resPub_(q, me) {
-  const g = getG_(q.team); if (!q.on) { g.pub = null; } else { if (g.st !== '종료') fail_('수료 처리를 마친 팀만 공개할 수 있습니다.'); if (!q.ok) fail_('제안 기관과 학생팀의 공개 동의를 확인해 주십시오.'); g.pub = { title: s_(q.title, 100), sum: s_(q.sum, 1000), out: s_(q.out, 300), at: now_() }; if (!g.pub.title || !g.pub.sum) fail_('제목과 소개를 적어 주십시오.'); }
+  const g = getG_(q.team); if (!q.on) { g.pub = null; } else { if (g.st !== '종료') fail_('수료 처리를 마친 팀만 공개할 수 있습니다.'); if (!q.ok) fail_('제안 기관과 학생팀의 공개 동의를 확인해 주십시오.'); g.pub = { title: s_(q.title, 100), sum: s_(q.sum, 1000), out: s_(q.out, 300), left: s_(q.left, 500), next: s_(q.next, 500), at: now_() }; if (!g.pub.title || !g.pub.sum) fail_('제목과 소개를 적어 주십시오.'); }
   put_(TB.G, g.id, g.pno, g.st, g); log_(me.name, q.on ? '성과 공개' : '성과 공개 중지', g.id); return {};
 }
 function oall_() {
@@ -1152,6 +1152,17 @@ function oall_() {
 }
 function notes_() { return rows_(TB.B).map(r => r.d).sort((a, b) => a.id < b.id ? 1 : -1); }
 function results_() { const S = {}; const gs = rows_(TB.G).map(r => r.d).filter(g => g.pub); if (!gs.length) return []; rows_(TB.T).forEach(r => S[r.id] = r.d.a.dept); return gs.map(g => ({ id: g.id, term: g.term, title: g.pub.title, sum: g.pub.sum, out: g.pub.out, dept: g.mem.map(m => S[m]).filter((x, i, a) => x && a.indexOf(x) === i) })); }
+
+// 지난 문제 찾기(부트캠프): 수료 처리를 마친 팀의 문제를 자동으로 모음. 해결 방법은 공개에 동의한 팀 것만, 기관명은 보내지 않음
+// 사업연도는 3월부터 다음 해 2월까지라 마친 날에서 두 달을 빼서 정함
+function pastL_() {
+  const G = rows_(TB.G).map(r => r.d).filter(g => g.st === '종료' && g.jd); if (!G.length) return [];
+  const S = {}, M = {}; rows_(TB.T).forEach(r => S[r.id] = r.d.a.dept); const yr = g => { const a = g.jd.at; return String(Number(a.slice(0, 4)) - (Number(a.slice(5, 7)) < 3 ? 1 : 0)); };
+  rows_(TB.P).map(r => r.d).filter(p => p.show).forEach(p => M[p.no] = { no: p.no, title: p.show.title, prob: p.show.sum, goal: p.show.goal || '', field: p.show.field || '', y: '', dept: [], n: 0, R: [] });
+  G.forEach(g => { const m = M[g.pno]; if (!m) return; const y = yr(g); m.n++; if (y > m.y) m.y = y; g.mem.forEach(k => { if (S[k] && m.dept.indexOf(S[k]) < 0) m.dept.push(S[k]); }); if (g.pub) m.R.push({ y: y, term: g.term, title: g.pub.title, sum: g.pub.sum, out: g.pub.out || '', left: g.pub.left || '', next: g.pub.next || '' }); });
+  return Object.keys(M).map(k => M[k]).filter(m => m.n);
+}
+function past_() { return { list: pastL_() }; }
 
 /* ---------- 시험 자료(vt 표시): 한 번에 넣고 한 번에 지움 ---------- */
 const FLD = ['병원·의료', '재활·치료', '돌봄·복지', '교육·아동', '산업안전·건강', '관광·환경·웰니스', '뷰티·생활'];
