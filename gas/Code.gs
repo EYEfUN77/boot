@@ -1126,7 +1126,7 @@ function note_(q, me) {
   const d = { kind: q.kind === '일정' ? '일정' : '공지', title: s_(q.title, 100), text: s_(q.text, 5000), day: s_(q.day, 10), end: s_(q.end, 10) }; if (!d.title) fail_('제목을 적어 주십시오.'); if (d.kind === '일정' && !DATE_RE.test(d.day)) fail_('일정 날짜를 골라 주십시오.'); if (d.end && (!DATE_RE.test(d.end) || d.end < d.day)) fail_('끝나는 날을 확인해 주십시오.');
   const L = rows_(TB.B), old = q.id && L.filter(r => r.id === String(q.id))[0]; d.id = old ? old.id : 'B' + String(L.reduce((m, r) => Math.max(m, Number(r.id.slice(1)) || 0), 0) + 1).padStart(3, '0'); d.at = old ? old.d.at : now_(); put_(TB.B, d.id, d.title, d.kind, d); log_(me.name, '공지 저장 ' + d.id); return { id: d.id };
 }
-const ASK = ['문제 등록·협약', '학생 신청·선발', '팀 활동·활동비', '멘토', '학생 고충 상담', '그 밖'];
+const ASK = ['문제 등록·협약', '학생 신청·선발', '팀 활동·활동비', '멘토', '학생 고충 상담', '그 밖', '지난 문제 이어 풀기', '지난 문제 멘토 의견'];
 function ask_(q) {
   if (q.hp) return { no: '-', code: '-' }; const kind = String(q.kind), title = s_(q.title, 100), text = s_(q.text, 3000); if (ASK.indexOf(kind) < 0 || !title || !text) fail_('분류, 제목, 내용을 모두 적어 주십시오.'); if (/\d{6}\s*-\s*[1-8]\d{6}/.test(text)) fail_('주민등록번호로 보이는 숫자를 지워 주십시오.');
   const c = CacheService.getScriptCache(), n = Number(c.get('ask') || 0); if (n >= 60) fail_('문의가 몰려 있습니다. 잠시 뒤 다시 보내 주십시오.'); c.put('ask', String(n + 1), 3600);
