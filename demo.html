@@ -971,7 +971,14 @@ function fsCopy_(id, name, memo) { return JSON.parse(fsReq_('https://www.googlea
 /* ---------- 사례집 자료실: 캡스톤디자인 사례집 원본. 이름과 학번이 들어 있어 비공개 폴더에 두고 관리자만 내려받음 ---------- */
 // 파일이 커서 8MB씩 나누어 보내고 받음(구글은 256KB의 배수만 이어 받음)
 const BKS = '6_캡스톤디자인 사례집(관리자 전용)', BPART = 8 * 1024 * 1024, BMAX = 400 * 1024 * 1024;
-function fsPart_(id, a, b) { return Utilities.base64Encode(fsReq_('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=' + a + '-' + b } }).getContent()); }
+// 바이트 배열로 바꾸면 한 조각에 20초 넘게 걸려, 한 글자가 한 바이트인 글로 받아 바로 바꿈
+function b64_(s) {
+  const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', T = [], out = [], m = s.length - s.length % 3; for (let i = 0; i < 4096; i++) T.push(A[i >> 6] + A[i & 63]);
+  for (let i = 0; i < m;) { const e = Math.min(m, i + 24576); let p = ''; for (; i < e; i += 3) { const n = s.charCodeAt(i) << 16 | s.charCodeAt(i + 1) << 8 | s.charCodeAt(i + 2); p += T[n >> 12] + T[n & 4095]; } out.push(p); }
+  if (s.length - m === 1) out.push(T[s.charCodeAt(m) << 4] + '=='); if (s.length - m === 2) { const n = s.charCodeAt(m) << 8 | s.charCodeAt(m + 1); out.push(T[n >> 4] + A[(n & 15) << 2] + '='); }
+  return out.join('');
+}
+function fsPart_(id, a, b) { return b64_(fsReq_('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=' + a + '-' + b } }).getContentText('ISO-8859-1')); }
 function fsOpen_(name, dir) { const h = fsReq_('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ name: name, mimeType: 'application/pdf', parents: [fsDir_(dir)] }) }).getHeaders(); return h.Location || h.location; }
 function fsSend_(url, b64, from, total) {
   const y = Utilities.base64Decode(b64), r = UrlFetchApp.fetch(url, { method: 'put', contentType: 'application/pdf', payload: y, headers: { 'Content-Range': 'bytes ' + from + '-' + (from + y.length - 1) + '/' + total }, followRedirects: false, muteHttpExceptions: true }), c = r.getResponseCode();
@@ -1009,7 +1016,7 @@ function bookClose() {
 // 편집기에서 실행: 자료실의 두 조각 넘는 가장 작은 사례집을 관리자 화면과 같은 방법으로 받아 드라이브의 원본과 같은지 봄(읽기만 함)
 function checkBook() {
   const b = books_().filter(x => x.size > BPART).sort((x, y) => x.size - y.size)[0], f = b && fsLs_(BKS).filter(x => x.id === b.id)[0]; if (!f) { console.log('확인할 사례집이 없습니다.'); return; }
-  let all = [], t = []; for (let n = 0; n * BPART < b.size; n++) { const s = Date.now(); all = all.concat(Utilities.base64Decode(fsPart_(b.id, n * BPART, Math.min(b.size, (n + 1) * BPART) - 1))); t.push(Date.now() - s); }
+  let all = [], t = []; for (let n = 0; n * BPART < b.size; n++) { const s = Date.now(); const p = fsPart_(b.id, n * BPART, Math.min(b.size, (n + 1) * BPART) - 1); t.push(Date.now() - s); all = all.concat(Utilities.base64Decode(p)); }
   const h = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, all).map(x => ((x + 256) % 256).toString(16).padStart(2, '0')).join('');
   console.log('사례집 확인 ' + (h === f.md5Checksum && all.length === b.size ? '통과' : '실패') + ': ' + b.y + '년 ' + all.length + ', 조각마다 ' + t.join(', ') + 'ms');
 }
