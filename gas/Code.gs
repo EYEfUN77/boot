@@ -903,6 +903,14 @@ function bookClose() {
   console.log('자료실 ' + L.length + '권\n' + F.map(f => f.name + ' ' + f.size + ' ' + f.md5Checksum).join('\n'));
 }
 
+// 편집기에서 실행: 자료실의 두 조각 넘는 가장 작은 사례집을 관리자 화면과 같은 방법으로 받아 드라이브의 원본과 같은지 봄(읽기만 함)
+function checkBook() {
+  const b = books_().filter(x => x.size > BPART).sort((x, y) => x.size - y.size)[0], f = b && fsLs_(BKS).filter(x => x.id === b.id)[0]; if (!f) { console.log('확인할 사례집이 없습니다.'); return; }
+  let all = [], t = []; for (let n = 0; n * BPART < b.size; n++) { const s = Date.now(); all = all.concat(Utilities.base64Decode(fsPart_(b.id, n * BPART, Math.min(b.size, (n + 1) * BPART) - 1))); t.push(Date.now() - s); }
+  const h = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, all).map(x => ((x + 256) % 256).toString(16).padStart(2, '0')).join('');
+  console.log('사례집 확인 ' + (h === f.md5Checksum && all.length === b.size ? '통과' : '실패') + ': ' + b.y + '년 ' + all.length + ', 조각마다 ' + t.join(', ') + 'ms');
+}
+
 /* ---------- 백업: 날마다 처음 저장할 때 시트 전체의 사본을 만들고 최근 14일치만 둠 ---------- */
 const BKD = '5_백업(자동)', BKN = 14;
 function bkGet_() { return JSON.parse(PropertiesService.getScriptProperties().getProperty('BK') || '[]'); }
